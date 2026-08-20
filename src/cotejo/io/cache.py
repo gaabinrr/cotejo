@@ -9,13 +9,20 @@ devuelve tal cual si —y solo si— siguen valiendo.
 sobre las dos únicas cosas que pueden invalidarla:
 
 * la parte del perfil que interviene en preparar registros —los campos, su
-  normalización, sus extractores y los archivos de reglas propias—, no el
-  perfil entero: cambiar un umbral no debería tirar el trabajo hecho;
+  normalización, sus extractores y el **contenido** de los archivos de reglas
+  propias—, no el perfil entero: cambiar un umbral no debería tirar el trabajo
+  hecho;
 * el contenido del archivo de datos, byte a byte.
 
 Si algo de eso cambia, la huella cambia y la caché sencillamente no se
 encuentra. Nunca se devuelve un registro que no corresponda a los datos que hay
 delante: es preferible rehacer el trabajo a contestar con algo viejo.
+
+**El resumen de los datos se toma al leerlos**, no después. Es la diferencia
+entre una caché correcta y una que miente: si alguien edita el archivo mientras
+la ventana está abierta, lo que hay en memoria es lo de antes, y guardarlo bajo
+la huella del archivo de ahora haría que mañana se sirviera como bueno. Por eso
+:func:`data_digest` se llama justo después de leer y su resultado se conserva.
 
 **Qué se guarda.** Solo lo que cuesta calcular: la clave, los valores
 normalizados y los rasgos extraídos. Los valores originales no se guardan
@@ -36,33 +43,25 @@ from ..core.prepare import RecordBuilder
 from ..core.profile import Profile
 from .project import ProjectStore
 
-__all__ = ["RecordCache", "CACHE_FORMAT", "fingerprint_of"]
+__all__ = ["RecordCache", "CACHE_FORMAT", "data_digest", "fingerprint_of"]
 
 #: Formato del contenido guardado. Entra en la huella: si cambia lo que se
 #: guarda, las cachés viejas dejan de encontrarse en lugar de malinterpretarse.
 CACHE_FORMAT = 1
 
 
-def fingerprint_of(
-    profile: Profile,
-    *,
+def data_digest(
     path: Path | str | None = None,
     rows: Sequence[Mapping[str, Any]] | None = None,
 ) -> str:
-    """La huella de un juego de datos preparado con un perfil.
+    """Resumen de unos datos. **Se calcula al leerlos, no más tarde.**
 
     Con ``path`` se resume el archivo tal cual está en disco, que es lo barato
     y lo exacto. ``rows`` es la salida para los datos que no vienen de un
-    archivo —una consulta escrita a mano, por ejemplo—.
-
-    El origen (consulta o catálogo) no entra en la huella a propósito: lo
-    guardado es idéntico y se etiqueta al leerlo, así el mismo archivo usado
-    hoy como catálogo y mañana como consulta aprovecha el mismo trabajo.
+    archivo —una consulta escrita a mano, por ejemplo— y para cuando el archivo
+    ya no está donde estaba.
     """
     hasher = hashlib.sha256()
-    hasher.update(f"cotejo-cache-{CACHE_FORMAT}\n".encode())
-    hasher.update(_profile_part(profile).encode("utf-8"))
-
     if path is not None:
         archivo = Path(path)
         hasher.update(f"file={archivo.name}\n".encode())
@@ -77,8 +76,33 @@ def fingerprint_of(
             )
             hasher.update(b"\n")
     else:  # pragma: no cover - error de programación, no de uso
-        raise ValueError("Hace falta un archivo o unas filas para calcular la huella.")
+        raise ValueError("Hace falta un archivo o unas filas para calcular el resumen.")
+    return hasher.hexdigest()
 
+
+def fingerprint_of(
+    profile: Profile,
+    *,
+    path: Path | str | None = None,
+    rows: Sequence[Mapping[str, Any]] | None = None,
+    digest: str | None = None,
+) -> str:
+    """La huella de un juego de datos preparado con un perfil.
+
+    ``digest`` es el resumen que se tomó al leer los datos; es la forma
+    recomendada de llamarla, porque el perfil cambia durante la sesión y los
+    datos no. ``path`` y ``rows`` son atajos que calculan el resumen aquí
+    mismo, útiles fuera de una ventana abierta.
+
+    El origen (consulta o catálogo) no entra en la huella a propósito: lo
+    guardado es idéntico y se etiqueta al leerlo, así el mismo archivo usado
+    hoy como catálogo y mañana como consulta aprovecha el mismo trabajo.
+    """
+    resumen = digest if digest is not None else data_digest(path=path, rows=rows)
+    hasher = hashlib.sha256()
+    hasher.update(f"cotejo-cache-{CACHE_FORMAT}\n".encode())
+    hasher.update(_profile_part(profile).encode("utf-8"))
+    hasher.update(f"data={resumen}\n".encode())
     return hasher.hexdigest()
 
 
@@ -92,10 +116,25 @@ def _profile_part(profile: Profile) -> str:
     """
     campos = [f.model_dump(mode="json", exclude_defaults=True) for f in profile.fields]
     return json.dumps(
-        {"fields": campos, "plugins": list(profile.plugins)},
+        {"fields": campos, "plugins": [_plugin_part(p) for p in profile.plugins]},
         ensure_ascii=False,
         sort_keys=True,
     )
+
+
+def _plugin_part(ruta: str) -> str:
+    """Un archivo de reglas propias, resumido por su contenido.
+
+    Por el nombre no vale: editar la regla cambia lo que sale de normalizar sin
+    cambiar la ruta, y dos ``reglas.py`` de carpetas distintas no son el mismo
+    archivo. Si no se puede leer —ya no está, o es un módulo instalado—, queda
+    su nombre, que es todo lo que hay.
+    """
+    archivo = Path(ruta)
+    try:
+        return f"{archivo.name}:{hashlib.sha256(archivo.read_bytes()).hexdigest()}"
+    except OSError:
+        return ruta
 
 
 class RecordCache:
@@ -172,6 +211,9 @@ class RecordCache:
                 for record in records
             ],
         }
+        # ``default=str`` es la red de seguridad para un rasgo de una regla
+        # propia que no sea de un tipo que JSON entienda. Los rasgos deberían
+        # ser listas, números o texto; lo que no lo sea vuelve como texto.
         crudo = json.dumps(datos, ensure_ascii=False, default=str).encode("utf-8")
         try:
             self.store.save_records(fingerprint, zlib.compress(crudo, 6), len(records))

@@ -17,8 +17,8 @@ from __future__ import annotations
 
 import time
 from collections import Counter
-from dataclasses import dataclass, field
-from typing import Any, Callable, Iterable, Mapping, Sequence
+from dataclasses import dataclass, field, replace
+from typing import Any, Callable, Iterable, Mapping, Sequence, Sized
 
 from ..errors import RunError
 from .block import BlockingStats, CandidateGenerator
@@ -438,10 +438,23 @@ class Engine:
 
         Es el punto por donde entra la caché del proyecto sin que el motor
         tenga que saber que existe un archivo, una base de datos ni una
-        ventana."""
-        if prepared is not None:
-            return list(prepared)
-        return list(self.builder.build_many(rows, source=source))
+        ventana. Lo que sí comprueba es que lo que le dan corresponda a lo que
+        le dijeron: unos registros de otro archivo darían un resultado
+        aparentemente normal y completamente falso.
+        """
+        if prepared is None:
+            return list(self.builder.build_many(rows, source=source))
+
+        if isinstance(rows, Sized) and len(rows) != len(prepared):
+            raise RunError(
+                f"Se entregaron {len(prepared):,} registros ya preparados para "
+                f"{len(rows):,} filas. No son los mismos datos."
+            )
+        # El origen lo pone el motor, que es quien sabe de qué lado viene cada
+        # cosa. Si el registro ya trae uno, se respeta.
+        return [
+            r if r.source or not source else replace(r, source=source) for r in prepared
+        ]
 
     # -- comparación puntual ------------------------------------------------
 

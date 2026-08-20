@@ -16,7 +16,7 @@ from cotejo.core.engine import Engine
 from cotejo.core.prepare import RecordBuilder
 from cotejo.core.profile import load_profile
 from cotejo.io import read_table
-from cotejo.io.cache import CACHE_FORMAT, RecordCache, fingerprint_of
+from cotejo.io.cache import CACHE_FORMAT, RecordCache, data_digest, fingerprint_of
 from cotejo.io.project import ProjectStore
 from cotejo.profiles import path_of
 
@@ -215,3 +215,97 @@ def test_a_project_from_an_older_version_still_opens(tmp_path) -> None:
         assert store.meta("schema_version") == "2"
         assert store.decisions()[0].note == "de antes"
         assert store.caches() == []
+
+
+# ---------------------------------------------------------------------------
+# Lo que no puede pasar
+# ---------------------------------------------------------------------------
+
+
+def test_the_digest_is_taken_when_the_data_is_read(perfil, datos, proyecto) -> None:
+    """Editar el archivo con el programa abierto no puede envenenar la caché.
+
+    Lo que hay en memoria es lo de antes; guardarlo bajo la huella del archivo
+    de ahora haría que mañana se sirviera como bueno.
+    """
+    tabla = read_table(datos)
+    resumen = data_digest(path=datos)          # se toma al leer, no después
+
+    datos.write_text(
+        datos.read_text(encoding="utf-8").replace("Jugo del Valle Naranja,", "Refresco Cola,", 1),
+        encoding="utf-8",
+    )
+
+    cache = RecordCache(proyecto)
+    cache.save(fingerprint_of(perfil, digest=resumen), _preparados(perfil, tabla))
+
+    # Quien vuelva a abrir el archivo editado calcula otro resumen y no
+    # encuentra nada: rehacer el trabajo es lo correcto.
+    nueva = fingerprint_of(perfil, digest=data_digest(path=datos))
+    assert cache.load(nueva, read_table(datos).rows, RecordBuilder(perfil)) is None
+
+
+def test_editing_a_rule_of_your_own_invalidates_it(perfil, datos, tmp_path) -> None:
+    """Por el nombre del archivo no vale: lo que cambia el resultado es su contenido."""
+    reglas = tmp_path / "reglas_propias.py"
+    reglas.write_text("# primera versión\n", encoding="utf-8")
+    con_reglas = perfil.model_copy(update={"plugins": [str(reglas)]})
+    antes = fingerprint_of(con_reglas, path=datos)
+
+    reglas.write_text("# segunda versión, otra normalización\n", encoding="utf-8")
+    assert fingerprint_of(con_reglas, path=datos) != antes
+
+
+def test_the_engine_refuses_records_from_another_file(perfil, datos) -> None:
+    """Unos registros de otro archivo darían un resultado normal y falso."""
+    from cotejo.errors import RunError
+
+    tabla = read_table(datos)
+    with pytest.raises(RunError, match="No son los mismos datos"):
+        Engine(perfil).run(tabla.rows, prepared=_preparados(perfil, tabla)[:3])
+
+
+def test_the_engine_labels_the_side_of_prepared_records(perfil, datos) -> None:
+    """Al cruzar dos archivos, quien pone el origen es el motor."""
+    tabla = read_table(datos)
+    cruzado = perfil.model_copy(update={"mode": "search"})
+    consultas = tabla.rows[:2]
+
+    resultado = Engine(cruzado).run(
+        consultas,
+        tabla.rows,
+        prepared=list(RecordBuilder(perfil).build_many(consultas)),
+        prepared_other=_preparados(perfil, tabla),
+    )
+    assert resultado.records[0].uid.startswith("consulta:")
+    assert resultado.catalog[0].uid.startswith("catalogo:")
+    assert len(resultado.by_key) == len(consultas) + len(tabla.rows)
+
+
+def test_the_newest_cache_is_the_one_that_survives(perfil, datos, proyecto) -> None:
+    """Aunque se guarden varias en el mismo segundo, la última es la que queda."""
+    tabla = read_table(datos)
+    registros = _preparados(perfil, tabla)
+    cache = RecordCache(proyecto)
+    for nombre in ("aaa", "bbb", "ccc"):
+        cache.save(nombre, registros)
+
+    guardadas = [c.fingerprint for c in proyecto.caches()]
+    assert guardadas[0] == "ccc"
+    assert len(guardadas) == ProjectStore.MAX_CACHES
+
+
+def test_the_two_version_numbers_agree() -> None:
+    """El del paquete y el del código son dos literales y se olvidan por separado."""
+    import re
+
+    import cotejo
+
+    raiz = Path(__file__).resolve().parents[1]
+    pyproject = raiz / "pyproject.toml"
+    if not pyproject.exists():  # pragma: no cover - instalado sin las fuentes
+        pytest.skip("no hay pyproject.toml al lado")
+    declarada = re.search(
+        r'^version = "([^"]+)"', pyproject.read_text(encoding="utf-8"), re.M
+    ).group(1)
+    assert declarada == cotejo.__version__

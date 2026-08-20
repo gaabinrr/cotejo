@@ -657,3 +657,33 @@ def test_touching_the_normalisation_invalidates_the_cache(loaded) -> None:
 
     run_engine(loaded)
     assert loaded.state.cache_hits["principal"] is False
+
+
+def test_the_cache_report_does_not_lie_after_changing_mode(buscando, tmp_path) -> None:
+    """Un acierto de un modo anterior no puede anunciarse en la ejecución de ahora."""
+    run_engine(buscando)
+    run_engine(buscando)                       # ahora sí acierta en los dos lados
+    assert all(buscando.state.cache_hits.values())
+
+    buscando.data_view.mode_box.setCurrentIndex(0)   # volver a buscar duplicados
+    QApplication.processEvents()
+    campo = buscando.state.profile.fields[1]
+    from cotejo.core.profile import RuleSpec
+
+    campo.normalize = list(campo.normalize or []) + [RuleSpec(rule="strip_accents")]
+    buscando.state.touch_profile()
+
+    run_engine(buscando)
+    assert buscando.state.cache_hits == {"principal": False}
+    assert "reaprovechados" not in buscando.run_view.phase.text()
+
+
+def test_what_came_from_the_cache_is_not_written_again(loaded) -> None:
+    run_engine(loaded)
+    primera = loaded.state.store.caches()[0].saved_at
+    marca = loaded.state.store.caches()[0].fingerprint
+
+    run_engine(loaded)
+    despues = loaded.state.store.caches()[0]
+    assert despues.fingerprint == marca
+    assert despues.saved_at == primera

@@ -24,7 +24,7 @@ from ..core.tuning import LabelledPair, RuleDiagnosis, ThresholdSuggestion
 from ..core.tuning import diagnose_rules, suggest_threshold
 from ..core.engine import CATALOG_SOURCE, QUERY_SOURCE
 from ..io import RecordCache, Table
-from ..io.cache import fingerprint_of
+from ..io.cache import data_digest, fingerprint_of
 from ..io.profiling import ColumnProfile
 from ..io.project import ProjectStore
 
@@ -61,6 +61,13 @@ class ProjectState(QObject):
         en el perfil porque es de la sesión: el mismo perfil sirve para los tres."""
         self.catalog: Table | None = None
         self.catalog_source: Path | None = None
+        self._digests: dict[str, str] = {}
+        """Resumen de cada archivo, tomado **al leerlo**.
+
+        Si alguien edita el archivo con la ventana abierta, lo que hay en
+        memoria es lo de antes; guardar eso bajo la huella del archivo de ahora
+        haría que mañana se sirviera como bueno. Por eso el resumen se toma
+        una vez, al cargar, y no se vuelve a mirar el disco."""
         self.column_profiles: list[ColumnProfile] = []
         self.profile: Profile | None = None
         self.result: RunResult | None = None
@@ -83,6 +90,7 @@ class ProjectState(QObject):
     ) -> None:
         self.source = source
         self.table = table
+        self._digests["principal"] = self._digest_of(table, source)
         self.column_profiles = profiles
         self.profile = profile
         self.result = None
@@ -106,6 +114,9 @@ class ProjectState(QObject):
         """El segundo archivo: contra el que se cruza o dentro del que se busca."""
         self.catalog = table
         self.catalog_source = source
+        self._digests.pop("catalogo", None)
+        if table is not None:
+            self._digests["catalogo"] = self._digest_of(table, source)
         self.result = None
         self.table_loaded.emit()
 
@@ -203,29 +214,44 @@ class ProjectState(QObject):
         return registros
 
     def remember_records(self, result: RunResult) -> None:
-        """Deja guardado lo que costó preparar, para la próxima vez."""
+        """Deja guardado lo que costó preparar, para la próxima vez.
+
+        Lo que vino de la caché no se vuelve a guardar: sería escribir lo mismo
+        encima de lo mismo, y comprimir un catálogo grande no es gratis.
+        """
         if not self.cache.available:
             return
-        huella = self._fingerprint(catalog=False)
-        if huella is not None and result.records:
-            self.cache.save(huella, result.records)
-        if result.catalog:
+        if result.records and not self.cache_hits.get("principal"):
+            huella = self._fingerprint(catalog=False)
+            if huella is not None:
+                self.cache.save(huella, result.records)
+        if result.catalog and not self.cache_hits.get("catalogo"):
             huella = self._fingerprint(catalog=True)
             if huella is not None:
                 self.cache.save(huella, result.catalog)
 
     def _fingerprint(self, *, catalog: bool) -> str | None:
-        """La huella del archivo con la normalización vigente."""
+        """La huella del archivo cargado con la normalización vigente.
+
+        El perfil cambia durante la sesión; los datos que se leyeron, no. Por
+        eso se combina el perfil de ahora con el resumen de entonces.
+        """
+        lado = "catalogo" if catalog else "principal"
+        resumen = self._digests.get(lado)
         tabla = self.catalog if catalog else self.table
-        ruta = self.catalog_source if catalog else self.source
-        if self.profile is None or tabla is None:
+        if self.profile is None or tabla is None or resumen is None:
             return None
+        return fingerprint_of(self.profile, digest=resumen)
+
+    @staticmethod
+    def _digest_of(table: Table, source: Path | None) -> str:
+        """Resume el archivo si sigue ahí, y si no, lo que se leyó de él."""
         try:
-            if ruta is not None and Path(ruta).exists():
-                return fingerprint_of(self.profile, path=ruta)
-            return fingerprint_of(self.profile, rows=tabla.rows)
+            if source is not None and Path(source).exists():
+                return data_digest(path=source)
         except OSError:
-            return None
+            pass
+        return data_digest(rows=table.rows)
 
     # -- resultado ----------------------------------------------------------
 

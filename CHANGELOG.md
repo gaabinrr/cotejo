@@ -21,7 +21,30 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y l
 - Flujo de publicación (`.github/workflows/release.yml`): al etiquetar una versión construye el
   paquete, lo publica en PyPI con publicación de confianza, construye el ejecutable de Windows y
   lo adjunta a la publicación de GitHub.
-- [`docs/instalar.md`](docs/instalar.md) con las tres formas de instalarlo.
+- [`docs/instalar.md`](docs/instalar.md) con las tres formas de instalarlo, y
+  [`docs/publicar.md`](docs/publicar.md) con el procedimiento de publicación.
+
+### Corregido
+
+Una revisión adversarial de esta versión encontró tres formas de que la caché mintiera, y todas
+están cerradas con su prueba:
+
+- El resumen de los datos **se toma al leerlos**, no al guardarlos. Editar el archivo con la
+  ventana abierta ya no puede dejar registros viejos guardados bajo la huella del archivo nuevo.
+- Los archivos de reglas propias entran en la huella **por su contenido**, no por su ruta:
+  editar una regla propia invalida la caché, como debe ser.
+- `Engine.run(..., prepared=...)` comprueba que el número de registros cuadre con el de filas y
+  etiqueta el origen de cada lado. Antes, unos registros de otro archivo daban un resultado
+  aparentemente normal y completamente falso.
+- La caché recién guardada ya no puede ser la que se pode al superar el máximo (la marca de
+  tiempo tiene resolución de segundos y no servía para desempatar).
+- El aviso «registros reaprovechados» ya no arrastra el acierto de una ejecución anterior en otro
+  modo, y lo que vino de la caché no se vuelve a escribir encima.
+- El ejecutable de Windows se construye con todos los extras (`excel`, `speed`, `cli`): quien lo
+  descarga es justo quien no puede instalar uno después. La comprobación posterior a construirlo
+  lo verifica.
+- El flujo de publicación comprueba la etiqueta contra **los dos** literales de versión, y una
+  prueba de la suite exige que coincidan.
 
 ### Cambiado
 

@@ -26,6 +26,7 @@ def self_check() -> int:
     perfiles se descubre en la máquina de quien lo descargó.
     """
     from cotejo.core.registry import catalog
+    from cotejo.doctor import run_checks
     from cotejo.profiles import available
 
     perfiles = available()
@@ -33,8 +34,15 @@ def self_check() -> int:
     print(f"cotejo {cotejo.__version__}")
     print(f"perfiles incluidos: {', '.join(perfiles) or 'ninguno'}")
     print(f"reglas registradas: {reglas}")
-    if not perfiles or not all(reglas.values()):
-        print("FALTA ALGO: el ejecutable no se llevó los perfiles o las reglas.")
+
+    faltan = [c.name for c in run_checks() if not c.ok]
+    print("del entorno falta: " + (", ".join(faltan) if faltan else "nada"))
+
+    # Quien descarga el ejecutable es justo quien no puede instalar un extra
+    # después. Si aquí falta algo, tiene que fallar la construcción, no la
+    # máquina de quien lo descargó.
+    if not perfiles or not all(reglas.values()) or faltan:
+        print("FALTA ALGO: este ejecutable saldría incompleto.")
         return 1
     return 0
 

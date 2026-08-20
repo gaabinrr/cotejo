@@ -26,17 +26,30 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: La etiqueta y la versión del paquete coinciden
+      - name: La etiqueta y las dos versiones del código coinciden
         if: startsWith(github.ref, 'refs/tags/v')
         run: |
           python - <<'PY'
           import os, re, pathlib, sys
-          tag = os.environ["GITHUB_REF_NAME"].lstrip("v")
-          texto = pathlib.Path("pyproject.toml").read_text(encoding="utf-8")
-          version = re.search(r'^version = "([^"]+)"', texto, re.M).group(1)
-          if tag != version:
-              sys.exit(f"La etiqueta dice {tag} y el pyproject dice {version}. Corrige uno de los dos.")
-          print(f"versión {version}, de acuerdo con la etiqueta")
+          etiqueta = os.environ["GITHUB_REF_NAME"].removeprefix("v")
+          def leer(ruta, patron):
+              texto = pathlib.Path(ruta).read_text(encoding="utf-8")
+              encontrado = re.search(patron, texto, re.M)
+              if not encontrado:
+                  sys.exit(f"No encuentro la versión en {ruta}.")
+              return encontrado.group(1)
+          # Son dos literales distintos y se olvidan por separado. El de
+          # __init__ es el que sale por pantalla y el que lleva el ejecutable,
+          # así que publicar con los dos en desacuerdo miente al que instala.
+          versiones = {
+              "pyproject.toml": leer("pyproject.toml", r'^version = "([^"]+)"'),
+              "src/cotejo/__init__.py": leer("src/cotejo/__init__.py", r'^__version__ = "([^"]+)"'),
+          }
+          malas = {k: v for k, v in versiones.items() if v != etiqueta}
+          if malas:
+              detalle = ", ".join(f"{k} dice {v}" for k, v in malas.items())
+              sys.exit(f"La etiqueta dice {etiqueta} pero {detalle}. Corrige antes de publicar.")
+          print(f"versión {etiqueta}, de acuerdo en los dos sitios")
           PY
 
       - name: Construir sdist y wheel
@@ -60,10 +73,13 @@ jobs:
         with:
           python-version: "3.12"
 
+      # Con todos los extras a propósito: quien descarga el ejecutable es
+      # justo quien no puede instalar un extra después. Sin openpyxl no abriría
+      # archivos de Excel, y el diálogo sí los ofrece.
       - name: Instalar
         run: |
           python -m pip install --upgrade pip
-          pip install -e ".[gui]" pyinstaller
+          pip install -e ".[gui,cli,speed,excel]" pyinstaller
 
       - name: Construir
         run: python tools/build_exe.py

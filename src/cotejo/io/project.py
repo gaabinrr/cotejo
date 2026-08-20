@@ -385,17 +385,21 @@ class ProjectStore:
     def save_records(self, fingerprint: str, payload: bytes, n_records: int) -> None:
         """Guarda un juego de registros ya normalizados bajo su huella."""
         with self._connection:
+            # Se borra y se vuelve a insertar en lugar de actualizar: así la
+            # caché recién guardada es siempre la última por orden de
+            # inserción, que es lo que mira la poda. La marca de tiempo tiene
+            # resolución de segundos y no sirve para desempatar.
+            self._connection.execute(
+                "DELETE FROM record_cache WHERE fingerprint = ?", (fingerprint,)
+            )
             self._connection.execute(
                 "INSERT INTO record_cache(fingerprint, n_records, n_bytes, saved_at, payload)"
-                " VALUES(?, ?, ?, ?, ?)"
-                " ON CONFLICT(fingerprint) DO UPDATE SET"
-                " n_records = excluded.n_records, n_bytes = excluded.n_bytes,"
-                " saved_at = excluded.saved_at, payload = excluded.payload",
+                " VALUES(?, ?, ?, ?, ?)",
                 (fingerprint, n_records, len(payload), _now(), payload),
             )
             self._connection.execute(
-                "DELETE FROM record_cache WHERE fingerprint NOT IN ("
-                " SELECT fingerprint FROM record_cache ORDER BY saved_at DESC LIMIT ?)",
+                "DELETE FROM record_cache WHERE rowid NOT IN ("
+                " SELECT rowid FROM record_cache ORDER BY rowid DESC LIMIT ?)",
                 (self.MAX_CACHES,),
             )
 
@@ -408,7 +412,7 @@ class ProjectStore:
     def caches(self) -> list[CachedRecords]:
         rows = self._connection.execute(
             "SELECT fingerprint, n_records, n_bytes, saved_at FROM record_cache"
-            " ORDER BY saved_at DESC"
+            " ORDER BY rowid DESC"
         ).fetchall()
         return [
             CachedRecords(

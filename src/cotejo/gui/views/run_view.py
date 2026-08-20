@@ -10,6 +10,7 @@ from __future__ import annotations
 
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (
+    QApplication,
     QHBoxLayout,
     QHeaderView,
     QLabel,
@@ -156,8 +157,16 @@ class RunView(QWidget):
                 return
 
         profile = profile.model_copy(update={"mode": self.state.mode})
+
         # La caché se consulta aquí, en el hilo de la ventana: el archivo del
-        # proyecto es de este hilo y de ningún otro.
+        # proyecto es de este hilo y de ningún otro. Leerla tarda un momento en
+        # un catálogo grande, así que primero se dice lo que se está haciendo.
+        self.state.cache_hits.clear()
+        self.start_button.setEnabled(False)
+        self.progress.setRange(0, 0)
+        self.phase.setText("Buscando el trabajo ya hecho…")
+        QApplication.processEvents()
+
         preparados = self.state.prepared_records()
         preparados_catalogo = (
             self.state.prepared_records(catalog=True)
@@ -176,9 +185,7 @@ class RunView(QWidget):
         self._worker.failed.connect(self._on_failed)
         self._worker.finished.connect(self._on_thread_done)
 
-        self.start_button.setEnabled(False)
         self.cancel_button.setEnabled(True)
-        self.progress.setRange(0, 0)  # indeterminado hasta el primer aviso
         self.phase.setText("Preparando…")
         self._worker.start()
 

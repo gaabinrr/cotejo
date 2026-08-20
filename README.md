@@ -477,6 +477,24 @@ Desde la consola, lo mismo:
 cotejo project datos.cotejo
 ```
 
+### Y el trabajo hecho no se repite
+
+El mismo archivo guarda los registros ya normalizados. Al volver a abrir el catálogo mañana, si
+ni los datos ni la normalización cambiaron, ese trabajo no se rehace:
+
+| Sobre 20 000 filas | Sin caché | Con caché |
+|---|---|---|
+| Preparar los registros | 2.6 s | 0.6 s |
+
+La huella que decide si sigue valiendo se calcula sobre el contenido del archivo y sobre **la
+parte del perfil que interviene en preparar registros**. Mover un umbral —que es lo que uno hace
+todo el rato al calibrar— no invalida nada; cambiar una regla de normalización, sí. Si algo no
+cuadra, la caché sencillamente no se encuentra y se recalcula: nunca se contesta con algo viejo.
+
+```bash
+cotejo project datos.cotejo --forget-cache    # por si quieres empezar de cero
+```
+
 ---
 
 ## Perfiles incluidos
@@ -556,6 +574,7 @@ Engine(profile, progress=lambda fase, hechos, total: print(fase, hechos, total))
 
 - [`docs/recorrido.md`](docs/recorrido.md) — **un caso completo de principio a fin**, con salidas reales
 - [`docs/instalar.md`](docs/instalar.md) — las tres formas de instalarlo, incluida la que no necesita Python
+- [`docs/publicar.md`](docs/publicar.md) — cómo se publica una versión (PyPI, ejecutable, GitHub)
 - [`docs/buscar-en-otro-catalogo.md`](docs/buscar-en-otro-catalogo.md) — cruzar dos archivos y buscar dentro de un catálogo
 - [`docs/escribir-un-perfil.md`](docs/escribir-un-perfil.md) — cada pieza de un perfil y los errores que cuestan caro
 - [`docs/reglas-propias.md`](docs/reglas-propias.md) — cómo añadir tus reglas sin bifurcar el paquete
