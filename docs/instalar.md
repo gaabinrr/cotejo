@@ -69,7 +69,7 @@ instala. Lo único obligatorio que pone pip es `pydantic` y `pyyaml`.
 ## 3. Desde el repositorio
 
 ```bash
-git clone https://github.com/gabinoruizramirez/cotejo.git
+git clone https://github.com/gaabinrr/cotejo.git
 cd cotejo
 pip install -e ".[dev]"
 pytest -q
@@ -105,4 +105,4 @@ Dos problemas que aparecen de verdad:
   probar la interfaz sin monitor, `QT_QPA_PLATFORM=offscreen`, que es lo que
   hace la propia suite de pruebas.
 
-[releases]: https://github.com/gabinoruizramirez/cotejo/releases
+[releases]: https://github.com/gaabinrr/cotejo/releases

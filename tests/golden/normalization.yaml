@@ -5,9 +5,9 @@
 # de regresión y documentación viva: cuando alguien se pregunte por qué una
 # regla hace lo que hace, la respuesta está aquí y está verificada.
 #
-# Muchos provienen de un catálogo industrial real de ~270 000 registros, donde
-# cada regla se añadió para resolver un falso positivo o un falso negativo
-# concreto.
+# Reproducen las formas de escritura que aparecen en un catálogo industrial
+# —abreviaturas, códigos partidos, unidades pegadas al número—. Cada regla nació
+# para resolver un falso positivo o un falso negativo concreto.
 # =============================================================================
 
 - rule: trim
@@ -22,7 +22,7 @@
 - rule: strip_invisible
   cases:
     - { input: "A​B", expected: "AB", why: "el espacio de ancho cero rompe la igualdad sin verse" }
-    - { input: "A B", expected: "A B", why: "el espacio duro de SAP debe volverse espacio normal" }
+    - { input: "A B", expected: "A B", why: "el espacio duro que sueltan las exportaciones debe volverse espacio normal" }
     - { input: "﻿CODIGO", expected: "CODIGO", why: "la marca BOM se cuela al exportar desde Excel" }
 
 - rule: unify_dashes

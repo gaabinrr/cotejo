@@ -216,7 +216,7 @@ dos valores idénticos a la vista no coincidan al compararlos.
 | entrada | resultado | por qué |
 |---|---|---|
 | `'A\u200bB'` | `'AB'` | el espacio de ancho cero rompe la igualdad sin verse |
-| `'A\xa0B'` | `'A B'` | el espacio duro de SAP debe volverse espacio normal |
+| `'A\xa0B'` | `'A B'` | el espacio duro que sueltan las exportaciones debe volverse espacio normal |
 | `'\ufeffCODIGO'` | `'CODIGO'` | la marca BOM se cuela al exportar desde Excel |
 
 ### `strip_punctuation`

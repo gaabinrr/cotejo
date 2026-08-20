@@ -19,7 +19,7 @@ hecho. Falta el otro lado.
 2. Desde la carpeta del proyecto, en una terminal de Windows:
 
 ```bash
-git remote add origin https://github.com/gabinoruizramirez/cotejo.git
+git remote add origin https://github.com/gaabinrr/cotejo.git
 git push -u origin main
 ```
 
@@ -44,7 +44,7 @@ PyPI comprueba que quien publica es ese flujo, de ese repositorio, y nadie más.
    | Campo | Valor |
    |---|---|
    | PyPI Project Name | `cotejo` |
-   | Owner | `gabinoruizramirez` |
+   | Owner | `gaabinrr` |
    | Repository name | `cotejo` |
    | Workflow name | `release.yml` |
    | Environment name | `pypi` |

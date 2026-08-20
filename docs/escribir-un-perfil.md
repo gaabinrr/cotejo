@@ -279,6 +279,28 @@ necesitas ver para calibrarlo.
 
 ---
 
+## 10. Reglas propias: `plugins`
+
+Cuando las reglas incluidas no alcanzan, el perfil puede cargar las tuyas:
+
+```yaml
+plugins:
+  - reglas_del_dominio.py
+```
+
+La ruta es relativa al propio perfil. Cómo se escriben esas reglas está en
+[`reglas-propias.md`](reglas-propias.md).
+
+> [!WARNING]
+> **Declarar `plugins:` hace que abrir el perfil ejecute ese archivo de Python**,
+> con tus permisos. Es lo propio de cualquier sistema de complementos, pero
+> cambia lo que es un perfil: deja de ser configuración inerte. Trata un perfil
+> ajeno como tratarías un `.py` ajeno — `cotejo validate perfil.yaml` te dice
+> qué importaría antes de que ocurra. Los cuatro perfiles incluidos no usan
+> complementos.
+
+---
+
 ## Referencias
 
 - [`reglas.md`](reglas.md) — el catálogo completo, generado del código y de los tests

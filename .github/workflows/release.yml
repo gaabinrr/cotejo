@@ -21,6 +21,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - uses: actions/setup-python@v5
         with:
@@ -68,6 +70,8 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - uses: actions/setup-python@v5
         with:
@@ -114,7 +118,11 @@ jobs:
           name: paquete
           path: dist
 
-      - uses: pypa/gh-action-pypi-publish@release/v1
+      # Fijada a un commit concreto y no a una rama. `release/v1` es una rama
+      # móvil: quien pudiera cambiarla cambiaría lo que se ejecuta en el único
+      # paso de todo el repositorio que tiene el permiso de publicar. Dependabot
+      # sube esta línea cuando sale una versión nueva.
+      - uses: pypa/gh-action-pypi-publish@a892a5a61159132606e93a2fa6f4358831b04d26 # v1.14.2
 
   publicacion:
     name: Publicación en GitHub

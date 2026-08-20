@@ -22,8 +22,8 @@ entregarte un número sin origen.
 ## De dónde viene
 
 De un sistema real en Excel y VBA, de unas cinco mil líneas, que detectaba materiales duplicados
-en el catálogo de una planta automotriz: unos 270 000 registros y una decena de heurísticas
-afinadas a base de revisar falsos positivos uno por uno.
+en el catálogo de materiales de una planta automotriz —cientos de miles de registros— con una
+decena de heurísticas afinadas a base de revisar falsos positivos uno por uno.
 
 Ese sistema funcionaba, pero tenía las reglas del dominio cableadas en el código y los nombres de
 las columnas fijos. Cotejo conserva las heurísticas —que son la parte difícil— y las convierte en
@@ -67,7 +67,7 @@ cotejo-gui                   # abre la ventana
 O desde el repositorio, para tocar el código:
 
 ```bash
-git clone https://github.com/gabinoruizramirez/cotejo
+git clone https://github.com/gaabinrr/cotejo
 cd cotejo
 pip install -e ".[dev]"
 ```
@@ -76,7 +76,7 @@ pip install -e ".[dev]"
 hace doble clic y se abre. No instala nada ni pide permisos de administrador. Los tres caminos,
 con sus pegas, están en [`docs/instalar.md`](docs/instalar.md).
 
-[releases]: https://github.com/gabinoruizramirez/cotejo/releases
+[releases]: https://github.com/gaabinrr/cotejo/releases
 
 ### Comprobar que todo está
 

@@ -131,8 +131,8 @@ class Record:
     """Una fila del conjunto de datos, ya procesada.
 
     ``raw`` conserva siempre el valor original: nunca se pierde el dato de
-    entrada, igual que en el sistema original la columna ``NºFb`` sobrevivía
-    junto a ``NºFb_Norm``.
+    entrada, igual que en el sistema original cada columna sobrevivía junto a
+    su versión normalizada.
     """
 
     key: str

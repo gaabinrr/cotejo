@@ -1,6 +1,6 @@
 """Bloqueadores: cómo se generan los pares candidatos.
 
-Comparar todo contra todo es inviable: 270 000 registros son 36 mil millones de
+Comparar todo contra todo es inviable: cien mil registros son cinco mil millones de
 pares. El bloqueo genera claves baratas y solo se comparan los registros que
 comparten alguna. Es la diferencia entre un proceso de minutos y uno que no
 termina nunca.

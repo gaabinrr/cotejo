@@ -257,6 +257,14 @@ def load_plugins(paths: Iterable[Path | str]) -> list[str]:
 
     Es el mecanismo que permite adaptar Cotejo a un dominio nuevo sin tocar el
     paquete: el conocimiento específico vive en el proyecto del usuario.
+
+    .. warning::
+       Esto **ejecuta** el archivo, con los permisos de quien abre el perfil.
+       Es inevitable —un complemento es código, no datos—, pero tiene una
+       consecuencia que no es obvia: un perfil YAML que declare ``plugins:``
+       deja de ser un archivo inerte. Un perfil ajeno merece el mismo cuidado
+       que un ``.py`` ajeno. ``cotejo validate`` enseña qué se importaría antes
+       de que ocurra.
     """
     loaded: list[str] = []
     for raw in paths:

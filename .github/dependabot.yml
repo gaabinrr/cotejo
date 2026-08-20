@@ -1,0 +1,14 @@
+# Mantiene al día las acciones de GitHub que usan los flujos.
+#
+# Las acciones de terceros están fijadas a un commit concreto por seguridad, y
+# un commit fijo se queda viejo en silencio: sin esto, la protección se
+# convertiría con el tiempo en una versión sin parchear. Dependabot abre la
+# propuesta de cambio y las pruebas dicen si algo se rompió.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: "ci"

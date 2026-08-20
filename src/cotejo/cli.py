@@ -176,6 +176,14 @@ def cmd_validate(args: argparse.Namespace) -> int:
     _print(f"  señales      {len(profile.scoring.signals)}")
     t = profile.thresholds
     _print(f"  umbrales     seguro {t.safe_duplicate} · revisar {t.review} · mínimo {t.minimum_report}")
+    if profile.plugins:
+        # Se dice en voz alta, y con la palabra "ejecuta", porque es lo único
+        # de un perfil que no es configuración: es código que va a correr.
+        _print("")
+        _print(f"  Este perfil EJECUTA {len(profile.plugins)} archivo(s) de reglas propias:")
+        for archivo in profile.plugins:
+            _print(f"    {archivo}")
+        _print("  Ábrelos antes de usar un perfil que no hayas escrito tú.")
     return 0
 
 

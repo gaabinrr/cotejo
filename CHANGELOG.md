@@ -24,7 +24,31 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y l
 - [`docs/instalar.md`](docs/instalar.md) con las tres formas de instalarlo, y
   [`docs/publicar.md`](docs/publicar.md) con el procedimiento de publicación.
 
+### Seguridad
+
+Una revisión del repositorio ya publicado, buscando lo que suele escaparse —credenciales, datos
+de terceros, información interna—, salió limpia: ni una credencial en el historial, los catálogos
+de `examples/` verificados como sintéticos regenerándolos, ninguna ruta de la máquina del autor y
+ninguna llamada de red. De ahí salieron, aun así, cuatro mejoras:
+
+- **Aviso destacado de que un perfil con `plugins:` ejecuta ese archivo de Python**, en
+  [`reglas-propias.md`](docs/reglas-propias.md), en [`escribir-un-perfil.md`](docs/escribir-un-perfil.md)
+  y en el docstring de `load_plugins`. Y `cotejo validate` ahora **enumera los archivos que un
+  perfil importaría**, antes de que ocurra: un perfil ajeno merece el mismo cuidado que un `.py`
+  ajeno.
+- `tests.yml` declara `permissions: contents: read` —ejecuta el código de cada propuesta de
+  cambio— y ningún flujo deja el token guardado en la configuración de git
+  (`persist-credentials: false`).
+- La acción que publica en PyPI queda fijada a un commit concreto en vez de a una rama móvil: es
+  el único paso del repositorio con permiso para publicar. Se añade `dependabot.yml` para que
+  fijarla no signifique dejarla sin parchear.
+- La documentación de arquitectura describe el sistema del que nace este proyecto **por lo que
+  hacía**, no por sus nombres internos.
+
 ### Corregido
+
+- Las URL del proyecto apuntaban a un usuario de GitHub equivocado; ahora apuntan a
+  `gaabinrr/cotejo`, que es donde vive el repositorio.
 
 Una revisión adversarial de esta versión encontró tres formas de que la caché mintiera, y todas
 están cerradas con su prueba:
@@ -112,10 +136,10 @@ están cerradas con su prueba:
 - Núcleo: modelo de roles de campo, catálogo de reglas extensible, perfiles validados y
   normalización con traza paso a paso.
 
-[0.7.0]: https://github.com/gabinoruizramirez/cotejo/releases/tag/v0.7.0
-[0.6.0]: https://github.com/gabinoruizramirez/cotejo/releases/tag/v0.6.0
-[0.5.0]: https://github.com/gabinoruizramirez/cotejo/releases/tag/v0.5.0
-[0.4.0]: https://github.com/gabinoruizramirez/cotejo/releases/tag/v0.4.0
-[0.3.0]: https://github.com/gabinoruizramirez/cotejo/releases/tag/v0.3.0
-[0.2.0]: https://github.com/gabinoruizramirez/cotejo/releases/tag/v0.2.0
-[0.1.0]: https://github.com/gabinoruizramirez/cotejo/releases/tag/v0.1.0
+[0.7.0]: https://github.com/gaabinrr/cotejo/releases/tag/v0.7.0
+[0.6.0]: https://github.com/gaabinrr/cotejo/releases/tag/v0.6.0
+[0.5.0]: https://github.com/gaabinrr/cotejo/releases/tag/v0.5.0
+[0.4.0]: https://github.com/gaabinrr/cotejo/releases/tag/v0.4.0
+[0.3.0]: https://github.com/gaabinrr/cotejo/releases/tag/v0.3.0
+[0.2.0]: https://github.com/gaabinrr/cotejo/releases/tag/v0.2.0
+[0.1.0]: https://github.com/gaabinrr/cotejo/releases/tag/v0.1.0

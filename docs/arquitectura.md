@@ -14,10 +14,10 @@ El proyecto nace de un sistema real construido en Excel/VBA para detectar materi
 duplicados en el catálogo de una planta automotriz. Ese sistema funcionaba, pero tenía
 tres límites estructurales:
 
-1. Las reglas del dominio estaban **cableadas en el código** (`PZA#`, `POS#`, `NºFb`,
-   `SEGUN`, `DIBUJO`).
+1. Las reglas del dominio estaban **cableadas en el código**: los nombres de columna y
+   las abreviaturas del sector vivían dentro de las rutinas, no en una configuración.
 2. Los nombres de las columnas estaban **fijos** — el archivo de entrada tenía que
-   llamarse exactamente como el catálogo de SAP.
+   llamarse y estar formado exactamente como el que exportaba el sistema de gestión.
 3. El motor y la interfaz eran **la misma cosa**: las hojas de Excel eran a la vez
    almacenamiento, UI y estructura de datos.
 
@@ -47,7 +47,7 @@ Cotejo conserva las heurísticas —que son la parte valiosa y difícil— y las
 
 | Principio | Consecuencia concreta |
 |---|---|
-| **El núcleo no sabe de tu dominio** | Ninguna cadena literal de negocio (`PZA#`, `NºFb`) vive en `core/`. Todas están en perfiles YAML. |
+| **El núcleo no sabe de tu dominio** | Ninguna cadena literal de negocio —un prefijo de pieza, el nombre de una columna— vive en `core/`. Todas están en perfiles YAML. |
 | **El núcleo no sabe de la interfaz** | `core/` no importa Qt. La GUI es un cliente más; una CLI podría serlo también. |
 | **Todo veredicto trae su explicación** | Cada par lleva la lista de señales que sumaron y de vetos que se evaluaron. No hay números mágicos sin origen. |
 | **Configuración validada, no adivinada** | El perfil se valida con un schema antes de correr. Un perfil inválido falla al cargar, no a la mitad de un proceso de 20 minutos. |
@@ -60,8 +60,8 @@ Cotejo conserva las heurísticas —que son la parte valiosa y difícil— y las
 
 Aquí es donde Cotejo deja de ser "el VBA en Python".
 
-En el sistema original, el código sabía que existía una columna `NºFb` que era un código,
-y una columna `Texto breve de material` que era una descripción. En Cotejo el usuario
+En el sistema original, el código sabía de antemano que había una columna con el código de
+la pieza y otra con su descripción, y las trataba por su nombre. En Cotejo el usuario
 **asigna un rol semántico a cada columna de su archivo**, y el motor decide qué hacer con
 ella según el rol.
 
@@ -81,8 +81,8 @@ ella según el rol.
 
 **Ninguno es obligatorio salvo `key`.** Un dataset que solo tenga descripciones funciona:
 se apagan las rutas de código y queda la comparación léxica. Un dataset que solo tenga
-códigos también. Esto generaliza lo que en el VBA eran los flags de `INFO_EXTERNA`
-(`TieneNofb`, `TieneTexto`) — pero para cualquier combinación de campos, no para dos.
+códigos también. En el sistema original esto eran dos banderas fijas, una por campo; aquí
+vale para cualquier combinación de campos, no para dos.
 
 ### La configuración de un campo
 
@@ -184,13 +184,13 @@ evitan calcular distancias de edición sobre pares que ya sabemos que no son dup
 
 | Modo | Qué compara | Equivale en el VBA a |
 |---|---|---|
-| `deduplicar` | Un dataset contra sí mismo | Module4 + Module5 + Module7 |
-| `cruzar` | Dataset A contra dataset B | Module9 + Module10 |
-| `buscar` | Consultas puntuales contra un dataset indexado | Module6 |
+| `deduplicar` | Un dataset contra sí mismo | La detección de duplicados internos |
+| `cruzar` | Dataset A contra dataset B | La importación de una base externa y su cotejo |
+| `buscar` | Consultas puntuales contra un dataset indexado | La búsqueda puntual en el catálogo |
 
 Los tres usan exactamente el mismo pipeline. Lo único que cambia es qué se indexa y de
-dónde salen los candidatos. En el VBA esto eran ~3 500 líneas duplicadas entre Module4,
-Module6 y Module10.
+dónde salen los candidatos. En el sistema original eran tres rutinas separadas, cada una
+con su propia copia de las reglas de normalización.
 
 > **Implementado.** `Engine.deduplicate`, `Engine.link` y `Engine.search`; en la consola,
 > `cotejo run`, `cotejo link` y `cotejo search`; en la aplicación, un selector en el primer
@@ -303,7 +303,7 @@ en los tests y como pantalla de la interfaz.
 
 ### 6.4 Extracción de rasgos
 
-Generalización de lo que hacía Module3, pero declarativa:
+Generalización de lo que la rutina de preparación hacía a mano, pero declarativa:
 
 | Extractor | Produce | Ejemplo |
 |---|---|---|
@@ -322,7 +322,7 @@ motor la trata como cualquier otro rasgo.
 
 ### 6.5 Bloqueo
 
-Sin bloqueo, comparar 270 000 registros son 36 mil millones de pares. El bloqueo genera
+Sin bloqueo, comparar cien mil registros son cinco mil millones de pares. El bloqueo genera
 claves; solo se comparan registros que comparten al menos una clave.
 
 | Bloqueador | Clave |
@@ -362,7 +362,7 @@ continua, no por umbral.
 ### 6.7 Vetos — el diferenciador del proyecto
 
 Un veto anula el par sin importar cuánto puntaje haya acumulado. Es la traducción
-generalizada de los siete discriminadores de Module4 y del `NUM_DIVERGE` de Module5, y es
+generalizada de los discriminadores que el sistema original aplicaba uno por uno, y es
 lo que separa a Cotejo de una librería de *fuzzy matching* cualquiera: **el
 conocimiento de dominio suele estar en saber qué NO es duplicado**.
 
@@ -380,8 +380,8 @@ conocimiento de dominio suele estar en saber qué NO es duplicado**.
 | `regex_usuario` | Patrón propio | lo que el dominio pida |
 
 Y su contraparte, los **rescates**: condiciones que neutralizan un veto cuando hay
-evidencia suficientemente fuerte en otro lado. En el sistema original esto era la regla
-`ID+DIM` de Module5 v2.5. Aquí se declara:
+evidencia suficientemente fuerte en otro lado. En el sistema original era un caso especial
+escrito a mano; aquí se declara:
 
 ```yaml
 rescates:
@@ -579,8 +579,8 @@ Cada fila muestra su porcentaje y, al desplegarla, su explicación completa. Bot
 
 ### 6 · Buscador
 Modo consulta: pegar una lista de artículos y buscar sus equivalentes en la base
-indexada, con los mismos controles de Top-N y score mínimo. Cubre lo que hacían Module6
-y Module10.
+indexada, con los mismos controles de Top-N y score mínimo. Cubre lo que antes eran dos
+rutinas distintas, la de búsqueda interna y la de cotejo contra una base externa.
 
 ---
 
@@ -598,7 +598,7 @@ Un proyecto es un archivo `.cotejo` — una base SQLite con:
 | `grupos` | Agrupamiento resultante |
 | `decisiones` | Veredictos humanos: par, verdicto, usuario, fecha, nota |
 
-Guardar los rasgos en caché evita re-normalizar 270 000 filas cada vez que se ajusta un
+Guardar los rasgos en caché evita re-normalizar el catálogo entero cada vez que se ajusta un
 umbral. Guardar las decisiones habilita lo que sigue.
 
 ---
@@ -629,7 +629,7 @@ aprende del uso", y es lo más defendible en una conversación técnica.
 | `rapidfuzz` para distancias de edición | Implementación en C++. El paso más lento del sistema original (10–40 min) baja a minutos. |
 | `polars` opcional para la carga | Lectura y agrupación varias veces más rápidas que pandas en archivos grandes; `pandas` como respaldo. |
 | Normalización vectorizada | Se normaliza la columna completa, no fila por fila. |
-| Rasgos calculados una vez | Igual que la optimización de claves TNE precomputadas del VBA, pero por diseño y no como parche. |
+| Rasgos calculados una vez | El sistema original acabó precalculando claves para sobrevivir; aquí es parte del diseño y no un parche. |
 | Bloqueo con tope de tamaño | Bloques enormes se descartan y se reportan. |
 | Multiproceso por bloque | Los bloques son independientes; se reparten entre núcleos. |
 | Caché en SQLite | Cambiar un umbral no obliga a recalcular la normalización. |
@@ -643,10 +643,10 @@ Meta: 100 000 registros en menos de un minuto en una laptop común.
 | Nivel | Qué cubre |
 |---|---|
 | Unitarias | Cada normalizador, extractor, comparador y veto por separado |
-| **Golden** | Casos tomados de los CSV anonimizados reales: entrada → salida esperada. Cada regla del sistema VBA queda documentada como un caso de prueba con su justificación. |
+| **Golden** | Entrada → salida esperada, con las formas de escritura que aparecen en un catálogo industrial. Cada regla queda documentada como un caso de prueba con su justificación. |
 | Propiedades | Con `hypothesis`: la normalización es idempotente, la similitud es simétrica, el agrupamiento es determinista |
 | Integración | Un dataset sintético por perfil, con duplicados sembrados y su respuesta conocida |
-| Regresión de perfil | El perfil `catalogo_industrial` debe reproducir el comportamiento del VBA en el conjunto de casos históricos |
+| Regresión de perfil | El perfil `catalogo_industrial` debe seguir dando el mismo veredicto en el conjunto de casos de referencia |
 
 Los tests golden son, además, la mejor documentación de las heurísticas: cada uno lleva
 un comentario explicando por qué ese par es o no es duplicado. En un portafolio, eso pesa

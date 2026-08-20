@@ -6,6 +6,20 @@ incluidas —con su documentación, sus parámetros y su sitio en la interfaz gr
 
 No hay que bifurcar el repositorio ni tocar una línea de Cotejo.
 
+> [!WARNING]
+> **Un perfil que declara `plugins:` ejecuta ese archivo de Python al abrirse.**
+>
+> Es lo que hace cualquier sistema de complementos, y es la única forma de que
+> tus reglas existan. Pero tiene una consecuencia que conviene tener presente: un
+> `.yaml` deja de ser un archivo inerte de configuración y pasa a ser algo que
+> corre código con tus permisos.
+>
+> En la práctica: **trata un perfil ajeno con el mismo cuidado que un `.py`
+> ajeno.** Si alguien te pasa un perfil, ábrelo y mira si tiene `plugins:` antes
+> de usarlo; `cotejo validate perfil.yaml` te dice qué archivos importaría. Con
+> los perfiles que escribes tú, o los cuatro incluidos —que no usan complementos—,
+> no hay nada que pensar.
+
 ---
 
 ## Los cinco tipos de regla
