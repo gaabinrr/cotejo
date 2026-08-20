@@ -1,0 +1,82 @@
+# =============================================================================
+# Perfil: bibliografía
+#
+# Muestra un caso donde el identificador es un estándar público (ISBN) y el
+# título necesita ponderación por rareza: "introducción" aparece en miles de
+# libros y no discrimina nada.
+# =============================================================================
+meta:
+  name: bibliography
+  description: >
+    Catálogo de libros o publicaciones. ISBN canónico como identificador,
+    título ponderado por rareza de término, autor y año como atributos.
+  author: Cotejo
+  version: "1.0"
+
+mode: deduplicate
+
+fields:
+  - column: id
+    role: key
+
+  - column: isbn
+    role: code
+    normalize:
+      - trim
+      - uppercase
+      - { rule: regex_replace, params: { pattern: "[^0-9X]", replacement: "" } }
+    extract: []
+
+  - column: titulo
+    role: text
+    normalize: [trim, strip_invisible, unify_quotes, uppercase, strip_accents, strip_punctuation, collapse_spaces]
+    extract:
+      - { extractor: tokens, params: { min_length: 4 } }
+
+  - column: autor
+    role: text
+    normalize: [trim, uppercase, { rule: strip_accents, params: { keep_enye: true } }, collapse_spaces]
+    extract:
+      - { extractor: tokens, params: { min_length: 3 } }
+
+  - column: anio
+    role: attribute
+
+  - column: editorial
+    role: attribute
+
+  - column: alta
+    role: date
+
+blocking:
+  - { blocker: exact, column: isbn }
+  - { blocker: ngram, column: titulo, params: { n: 3 } }
+max_block_size: 400
+
+vetoes:
+  - rule: attribute_differs
+    params: { column: isbn }
+  - rule: attribute_differs
+    params: { column: anio }
+
+scoring:
+  mode: additive
+  signals:
+    - { name: same_isbn, comparator: exact, column: isbn, points: 80 }
+    - { name: title_similarity, comparator: tfidf_cosine, column: titulo, threshold: 0.70, points: 45 }
+    - { name: author_similarity, comparator: jaccard, column: autor, threshold: 0.50, points: 25 }
+    - { name: same_publisher, comparator: exact, column: editorial, points: 10 }
+  bonuses:
+    - { when_signals: 2, points: 5 }
+  cap: 100
+
+thresholds:
+  safe_duplicate: 88
+  review: 70
+  minimum_report: 55
+
+grouping:
+  max_members: 4
+  regroup_threshold: 85
+  hard_cap: 6
+  canonical_by: oldest_date

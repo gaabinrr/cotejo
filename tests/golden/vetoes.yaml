@@ -1,0 +1,175 @@
+# =============================================================================
+# Casos golden de vetos.
+#
+# Los vetos son la parte del sistema donde vive el conocimiento de dominio, y
+# donde un error cuesta más caro: un veto de más esconde duplicados reales, uno
+# de menos llena la revisión de ruido. Por eso cada caso documenta su razón, y
+# por cada veto hay al menos un caso que NO debe dispararlo.
+#
+# 'left' y 'right' declaran los valores normalizados y los rasgos de cada
+# registro; el resto del pipeline no interviene.
+# =============================================================================
+
+- rule: attribute_differs
+  params: { column: marca }
+  cases:
+    - left: { norm: { marca: GAMESA } }
+      right: { norm: { marca: BIMBO } }
+      expected: true
+      why: "dos marcas distintas nunca son el mismo artículo"
+    - left: { norm: { marca: GAMESA } }
+      right: { norm: { marca: "" } }
+      expected: false
+      why: "si a un lado le falta la marca no hay divergencia, solo falta de dato"
+
+- rule: measure_differs
+  params: { column: p, feature: measures }
+  cases:
+    - left: { features: { p: { measures: ["355 ML"] } } }
+      right: { features: { p: { measures: ["600 ML"] } } }
+      expected: true
+      why: "el mismo jugo en dos presentaciones son dos artículos"
+    - left: { features: { p: { measures: ["355 ML"] } } }
+      right: { features: { p: { measures: ["355 ML"] } } }
+      expected: false
+      why: "misma medida, mismo artículo hasta donde esta regla puede decir"
+    - left: { features: { p: { measures: ["355 ML"] } } }
+      right: { features: { p: { measures: [] } } }
+      expected: false
+      why: "uno no declara medida: no hay nada que contrastar"
+
+- rule: measure_differs
+  params: { column: p, feature: measures, tolerance: 0.05 }
+  cases:
+    - left: { features: { p: { measures: ["100 G"] } } }
+      right: { features: { p: { measures: ["102 G"] } } }
+      expected: false
+      why: "dentro del 5 % de tolerancia: es redondeo, no diferencia real"
+
+- rule: unit_differs
+  params: { column: p, feature: measures }
+  cases:
+    - left: { features: { p: { measures: ["500 G"] } } }
+      right: { features: { p: { measures: ["500 KG"] } } }
+      expected: true
+      why: "misma cifra con otra unidad; la comparación por texto no lo detecta"
+    - left: { features: { p: { measures: ["500 G"] } } }
+      right: { features: { p: { measures: ["750 G"] } } }
+      expected: false
+      why: "comparten unidad: la diferencia de cantidad la juzga measure_differs, no esta regla"
+
+- rule: exclusive_numeric_token
+  params: { column: d, feature: numeric_tokens }
+  cases:
+    - left: { features: { d: { numeric_tokens: ["66", "38D", "397374"] } } }
+      right: { features: { d: { numeric_tokens: ["66", "38D", "397373"] } } }
+      expected: true
+      why: "cada lado tiene su propio número de parte: son piezas distintas"
+    - left: { features: { d: { numeric_tokens: ["M5", "20"] } } }
+      right: { features: { d: { numeric_tokens: ["M5"] } } }
+      expected: false
+      why: "uno es subconjunto del otro: es una descripción más detallada, no otra pieza"
+    - left: { features: { d: { numeric_tokens: [] } } }
+      right: { features: { d: { numeric_tokens: ["6203"] } } }
+      expected: false
+      why: "si un lado no trae números no hay divergencia que declarar"
+    - left: { features: { d: { numeric_tokens: ["55", "57D", "216518"] } } }
+      right: { features: { d: { numeric_tokens: ["5557D", "216518"] } } }
+      expected: false
+      why: "es el mismo código sin el guion; la diferencia está en dónde se partió, no en lo que dice"
+
+- rule: segment_numeric_divergence
+  params: { column: c, feature: segments }
+  cases:
+    - left: { features: { c: { segments: [N230, "026", "01", "04"] } } }
+      right: { features: { c: { segments: [N230, "026", "01", "13"] } } }
+      expected: true
+      why: "misma estructura y un solo tramo numérico distinto: misma familia, otro producto"
+    - left: { features: { c: { segments: [AB, "1", X] } } }
+      right: { features: { c: { segments: [AB, "2", Y] } } }
+      expected: false
+      why: "difieren en dos tramos: son códigos demasiado distintos y de eso opinan otras señales"
+    - left: { features: { c: { segments: [AB, A] } } }
+      right: { features: { c: { segments: [AB, B] } } }
+      expected: false
+      why: "el tramo que difiere no es numérico: la regla no aplica"
+
+- rule: sequential_suffix
+  params: { column: sku }
+  cases:
+    - left: { norm: { sku: T101 } }
+      right: { norm: { sku: T102 } }
+      expected: true
+      why: "numeración correlativa; la distancia de edición los declararía casi idénticos"
+    - left: { norm: { sku: T1 } }
+      right: { norm: { sku: T10 } }
+      expected: true
+      why: "dígito añadido al final, el mismo caso visto de otra forma"
+    - left: { norm: { sku: T101 } }
+      right: { norm: { sku: T101 } }
+      expected: false
+      why: "idénticos: no hay sufijo que distinga"
+    - left: { norm: { sku: "ABC 5" } }
+      right: { norm: { sku: "ABC 50" } }
+      expected: true
+      why: "el dígito extra va pegado a otro dígito, no a un separador"
+
+- rule: protected_tokens
+  params: { column: d, feature: numeric_tokens, tokens: ["6", "8", "12"] }
+  cases:
+    - left: { features: { d: { numeric_tokens: ["6"] } } }
+      right: { features: { d: { numeric_tokens: ["8"] } } }
+      expected: true
+      why: "paquete de 6 contra paquete de 8: el multipack es parte del artículo"
+    - left: { features: { d: { numeric_tokens: ["6"] } } }
+      right: { features: { d: { numeric_tokens: [] } } }
+      expected: true
+      why: "uno declara multipack y el otro no: tampoco son el mismo"
+    - left: { features: { d: { numeric_tokens: ["355"] } } }
+      right: { features: { d: { numeric_tokens: ["600"] } } }
+      expected: false
+      why: "ninguno de los dos números está protegido: esta regla no opina"
+
+- rule: blocked_words
+  params: { words: [SEGUN, DIBUJO, PENDIENTE] }
+  cases:
+    - left: { norm: { d: "SOPORTE SEGUN DIBUJO" } }
+      right: { norm: { d: "SOPORTE LATERAL" } }
+      expected: true
+      why: "basta con que uno describa un trámite y no un artículo"
+    - left: { norm: { d: "SOPORTE LATERAL" } }
+      right: { norm: { d: "SOPORTE FRONTAL" } }
+      expected: false
+      why: "ninguno contiene palabra bloqueada"
+
+- rule: partition_mismatch
+  params: { column: tienda, scope: within }
+  cases:
+    - left: { norm: { tienda: CENTRO } }
+      right: { norm: { tienda: NORTE } }
+      expected: true
+      why: "con alcance 'within' solo interesan los duplicados dentro de la misma tienda"
+    - left: { norm: { tienda: CENTRO } }
+      right: { norm: { tienda: CENTRO } }
+      expected: false
+      why: "misma tienda: el par es válido"
+
+- rule: partition_mismatch
+  params: { column: tienda, scope: across }
+  cases:
+    - left: { norm: { tienda: CENTRO } }
+      right: { norm: { tienda: CENTRO } }
+      expected: true
+      why: "con alcance 'across' solo interesa el mismo artículo dado de alta en tiendas distintas"
+
+- rule: regex_veto
+  params: { column: nombre, pattern: "\\b(JR|SR|III)\\b", mode: differs }
+  cases:
+    - left: { norm: { nombre: "JUAN PEREZ JR" } }
+      right: { norm: { nombre: "JUAN PEREZ SR" } }
+      expected: true
+      why: "padre e hijo comparten nombre y no son la misma persona"
+    - left: { norm: { nombre: "JUAN PEREZ" } }
+      right: { norm: { nombre: "JUAN PEREZ JR" } }
+      expected: false
+      why: "solo un lado trae el sufijo: no hay contraste, puede ser el mismo registro incompleto"

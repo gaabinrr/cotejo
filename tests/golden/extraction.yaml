@@ -1,0 +1,65 @@
+# =============================================================================
+# Casos golden de extracción de rasgos.
+# Mismo criterio que en normalización: cada caso explica su razón de ser.
+# =============================================================================
+
+- extractor: tokens
+  cases:
+    - input: "TORNILLO DE CABEZA HEXAGONAL M8X40"
+      expected: [TORNILLO, CABEZA, HEXAGONAL, M8X40]
+      why: "las partículas cortas se descartan por longitud mínima"
+
+- extractor: numeric_tokens
+  cases:
+    - input: "66 38D 397374 13"
+      expected: ["66", "38D", "397374", "13"]
+      why: "los tokens con dígitos son los discriminadores reales de una descripción técnica"
+    - input: "040X160"
+      expected: ["40X160"]
+      why: "los ceros de relleno se normalizan por tramo: 040X160 y 40X160 son el mismo"
+    - input: "63X025"
+      expected: ["63X25"]
+      why: "el cero de relleno también se quita en el tramo interno"
+
+- extractor: strong_ids
+  cases:
+    - input: "66-38D 397374 M8X40 4210208987"
+      expected: ["66-38D", "397374", "4210208987"]
+      why: "M8X40 es una medida: discrimina en lugar de identificar, y se excluye"
+
+- extractor: head_word
+  cases:
+    - { input: "TORNILLO HEXAGONAL", expected: [TORNILLO], why: "la primera palabra descriptiva nombra la familia" }
+    - { input: "A05B-2255-C101", expected: [], why: "un código puro no tiene palabra descriptiva" }
+    - { input: "MM 40 TORNILLO", expected: [TORNILLO], why: "las unidades no cuentan como palabra descriptiva" }
+
+- extractor: canonical_codes
+  cases:
+    - { input: "M-066-68", expected: [M06668], why: "el mismo código capturado con guiones" }
+    - { input: "M 066 68", expected: [M06668], why: "el mismo código capturado con espacios" }
+    - { input: "M06668", expected: [M06668], why: "el mismo código capturado junto" }
+    - { input: "4210-2089-87", expected: ["4210208987"], why: "numérico puro largo: se unifica con seguridad" }
+    - { input: "521-43", expected: [], why: "numérico corto: unirlo produciría falsos positivos" }
+    - { input: "M0025.02.00", expected: [], why: "el punto descalifica el tramo y evita inventar el código M0025" }
+    - { input: "MOTOR 4081 0417", expected: [], why: "prefijo largo unido por espacio: es una palabra, no un código" }
+
+- extractor: measures
+  cases:
+    - { input: "JUGO 355ML", expected: ["355 ML"], why: "medida pegada a la cifra" }
+    - { input: "JUGO 355 ml", expected: ["355 ML"], why: "misma medida separada y en minúscula" }
+    - { input: "ATUN 140 gr", expected: ["140 G"], why: "GR y G son la misma unidad y deben colapsar" }
+    - { input: "PAQUETE 6 pzas", expected: ["6 PZ"], why: "el multipack es una medida y discrimina presentaciones" }
+
+- extractor: dimensions
+  cases:
+    - { input: "40 X 20", expected: ["2D:40X20"], why: "dimensión con espacios alrededor de la equis" }
+    - { input: "30X40X50", expected: ["3D:30X40X50"], why: "tres cifras: no debe generar además una falsa 2D" }
+    - { input: "M8X40", expected: ["TH:M8X40"], why: "rosca métrica: se etiqueta aparte de una dimensión 2D" }
+    - { input: "D=107", expected: ["EQ:D=107"], why: "diámetro declarado con igual" }
+    - { input: "3/4\"", expected: ["FR:3/4IN"], why: "fracción de pulgada" }
+
+- extractor: segments
+  cases:
+    - input: "N230-026-01-01-02-04"
+      expected: ["N230", "026", "01", "01", "02", "04"]
+      why: "la posición importa: el veto de divergencia compara tramo a tramo"

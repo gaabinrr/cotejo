@@ -1,0 +1,121 @@
+﻿id,isbn,titulo,autor,anio,editorial,alta
+1,978-9-635-14441-5,Historia económica de México,"Salinas, Carmen",2019,Pearson,2015-10-14
+2,978-2-364-15153-3,Estadística aplicada a la ingeniería,"Gutiérrez, Luis",1998,Limusa,2018-03-21
+3,978-6-723-77485-9,Fundamentos de logística industrial,"Ramírez, Ana",2009,Pearson,2020-05-19
+4,978-5-540-21826-5,Fundamentos de logística industrial,"Ramírez, Ana",2011,Pearson,2020-05-19
+5,978-1-672-22575-1,Introducción a los sistemas de información,"Ramírez, Ana",1998,Limusa,2021-08-11
+6,978-1-707-90390-9,Análisis de datos con Python,"Ortega, Jorge",1995,Trillas,2016-02-28
+7,978-6-574-66144-8,Introducción a los sistemas de información,"Ortega, Jorge",2021,Limusa,2019-03-13
+8,978-4-982-39599-5,Introducción a los sistemas de información,"Salinas, Carmen",2015,McGraw-Hill,2022-12-06
+9,978-1-933-69826-3,Fundamentos de logística industrial,"Fernández, María",2021,Trillas,2019-01-18
+10,978-6-305-89238-9,Análisis de datos con Python,"Salinas, Carmen",2001,Pearson,2015-07-27
+11,978-9-377-13248-2,Manual de control de calidad,"Del Río, Pedro",2018,Fondo de Cultura,2016-10-05
+12,978-9-377-13248-2,MANUAL DE CONTROL DE CALIDAD,"Del Río, Pedro",2018,Fondo de Cultura,2022-06-07
+13,978-1-589-88435-6,Manual de control de calidad,"Gutiérrez, Luis",1996,Limusa,2016-10-18
+14,978-0-750-82551-3,Manual de control de calidad,"Fernández, María",1999,McGraw-Hill,2017-09-07
+15,978-6-282-33077-6,Introducción a los sistemas de información,"Fernández, María",1996,McGraw-Hill,2023-04-25
+16,978-3-462-76264-3,Fundamentos de logística industrial,"Ramírez, Ana",2006,Pearson,2018-11-28
+17,978-1-378-80713-2,Estadística aplicada a la ingeniería,"Salinas, Carmen",2013,Fondo de Cultura,2019-11-18
+18,978-8-560-10807-2,Manual de control de calidad,"Salinas, Carmen",1996,Trillas,2018-08-27
+19,978-4-179-81239-2,Historia económica de México,"Gutiérrez, Luis",1998,Fondo de Cultura,2023-06-07
+20,9784179812392,historia económica de méxico,"Gutiérrez, Luis",1998,Fondo de Cultura,2025-06-11
+21,978-5-812-16000-7,Estadística aplicada a la ingeniería,"Ramírez, Ana",2018,Fondo de Cultura,2020-03-16
+22,978-7-657-28377-5,Historia económica de México,"Gutiérrez, Luis",2014,Trillas,2023-07-24
+23,978-5-182-10516-7,Manual de control de calidad,"Del Río, Pedro",2023,Limusa,2017-03-18
+24,978-2-157-39956-2,Manual de control de calidad,"Del Río, Pedro",2025,Limusa,2017-03-18
+25,978-5-632-88557-9,Estadística aplicada a la ingeniería,"Ortega, Jorge",2009,Pearson,2018-02-17
+26,978-4-671-99073-6,Manual de control de calidad,"Salinas, Carmen",2000,Fondo de Cultura,2021-05-02
+27,978-5-130-43256-2,Fundamentos de logística industrial,"Fernández, María",2011,Limusa,2024-02-14
+28,978-6-866-53822-5,Manual de control de calidad,"Salinas, Carmen",2012,Pearson,2015-08-16
+29,978 6 866 53822 5,manual de control de calidad,"Salinas, Carmen",2012,Pearson,2016-06-05
+30,978-0-494-82557-7,Manual de control de calidad,"Fernández, María",2020,Trillas,2020-12-18
+31,978-8-529-30336-5,Análisis de datos con Python,"Fernández, María",2019,Trillas,2020-03-12
+32,978-7-498-93164-7,Análisis de datos con Python,"Del Río, Pedro",2009,Limusa,2021-12-23
+33,978-1-874-32157-0,Fundamentos de logística industrial,"Ortega, Jorge",2008,Fondo de Cultura,2023-10-08
+34,978-1-695-50039-4,Estadística aplicada a la ingeniería,"Salinas, Carmen",2007,McGraw-Hill,2024-05-17
+35,978-9-938-65358-2,Historia económica de México,"Fernández, María",2016,Limusa,2015-01-22
+36,978-5-257-86316-7,Manual de control de calidad,"Ortega, Jorge",1995,Limusa,2019-10-21
+37,978-9-802-14912-7,Gestión de inventarios,"Ortega, Jorge",2011,McGraw-Hill,2018-03-28
+38,978-1-352-40785-4,Gestión de inventarios,"Del Río, Pedro",1997,Limusa,2025-07-04
+39,978-1-352-40785-4,Gestion de inventarios,"Del Río, Pedro",1997,Limusa,2021-03-16
+40,978-7-740-27811-5,Métodos numéricos para ingenieros,"Del Río, Pedro",2004,Pearson,2018-06-05
+41,978-1-518-64970-1,Análisis de datos con Python,"Fernández, María",2007,Pearson,2017-09-14
+42,978-3-132-54554-6,Análisis de datos con Python,"Fernández, María",2018,McGraw-Hill,2016-02-07
+43,978-8-588-47539-9,Fundamentos de logística industrial,"Ramírez, Ana",1995,Fondo de Cultura,2017-08-17
+44,978-3-506-55260-4,Introducción a los sistemas de información,"Gutiérrez, Luis",2000,Trillas,2024-04-20
+45,978-4-791-74719-8,Estadística aplicada a la ingeniería,"Del Río, Pedro",2011,Pearson,2025-08-25
+46,978-3-811-79446-0,Historia económica de México,"Ramírez, Ana",2010,McGraw-Hill,2021-02-14
+47,978-8-734-63736-3,Análisis de datos con Python,"Ramírez, Ana",2007,Pearson,2024-12-28
+48,978-7-129-46950-1,Estadística aplicada a la ingeniería,"Ramírez, Ana",2005,Pearson,2019-04-27
+49,978-1-806-32868-4,Manual de control de calidad,"Salinas, Carmen",2019,McGraw-Hill,2022-05-18
+50,978-1-403-33658-1,Introducción a los sistemas de información,"Ramírez, Ana",2006,Pearson,2016-10-26
+51,978-4-159-66561-0,Historia económica de México,"Del Río, Pedro",2011,Pearson,2022-07-13
+52,978 4 159 66561 0,Historia economica de Mexico,"Del Río, Pedro",2011,Pearson,2019-12-01
+53,978-2-613-27319-9,Historia económica de México,"Ramírez, Ana",1997,Fondo de Cultura,2023-08-18
+54,978-4-720-51172-8,Estadística aplicada a la ingeniería,"Ortega, Jorge",2014,Pearson,2015-01-27
+55,978-3-306-26476-4,Estadística aplicada a la ingeniería,"Salinas, Carmen",2010,Fondo de Cultura,2018-07-27
+56,978-6-349-90312-4,Estadística aplicada a la ingeniería,"Salinas, Carmen",2011,McGraw-Hill,2017-07-26
+57,978-0-369-83474-2,Análisis de datos con Python,"Gutiérrez, Luis",2008,Fondo de Cultura,2025-11-12
+58,978-0-794-93296-6,Estadística aplicada a la ingeniería,"Ortega, Jorge",1996,Fondo de Cultura,2017-09-18
+59,978-7-468-71602-6,Fundamentos de logística industrial,"Del Río, Pedro",2006,Trillas,2018-01-18
+60,978-7-363-42752-7,Fundamentos de logística industrial,"Ortega, Jorge",2023,Fondo de Cultura,2021-01-10
+61,978-7-873-89547-3,Introducción a los sistemas de información,"Ramírez, Ana",2012,Fondo de Cultura,2018-04-08
+62,978-6-853-79765-7,Introducción a los sistemas de información,"Del Río, Pedro",2005,Pearson,2025-11-13
+63,978-5-405-15659-9,Manual de control de calidad,"Salinas, Carmen",2019,McGraw-Hill,2022-04-10
+64,978-1-716-82683-5,Métodos numéricos para ingenieros,"Gutiérrez, Luis",2013,Pearson,2015-08-05
+65,978-1-716-82683-5,Métodos numéricos para ingenieros,"Gutiérrez, Luis",2013,Pearson,2023-10-20
+66,978-5-755-41133-9,Manual de control de calidad,"Ramírez, Ana",2012,Limusa,2018-10-08
+67,978-0-415-70698-2,Gestión de inventarios,"Fernández, María",2005,Fondo de Cultura,2016-10-04
+68,978-8-533-65555-4,Estadística aplicada a la ingeniería,"Ortega, Jorge",2020,Limusa,2018-04-19
+69,978-1-303-32382-2,Fundamentos de logística industrial,"Salinas, Carmen",2012,Pearson,2024-08-05
+70,978-0-100-79240-8,Manual de control de calidad,"Ortega, Jorge",2023,Trillas,2017-06-19
+71,978-7-292-22613-3,Gestión de inventarios,"Fernández, María",2016,Pearson,2015-08-28
+72,978-8-719-92934-1,Historia económica de México,"Gutiérrez, Luis",2015,McGraw-Hill,2020-11-14
+73,978-4-585-20733-6,Introducción a los sistemas de información,"Ortega, Jorge",2012,Pearson,2025-01-27
+74,978-7-360-74717-8,Fundamentos de logística industrial,"Salinas, Carmen",1997,Trillas,2020-03-05
+75,978-3-119-12326-6,Estadística aplicada a la ingeniería,"Gutiérrez, Luis",2008,Pearson,2015-05-08
+76,978-0-133-15439-4,Estadística aplicada a la ingeniería,"Gutiérrez, Luis",2014,Pearson,2015-05-08
+77,978-1-328-34968-9,Manual de control de calidad,"Fernández, María",2014,Trillas,2018-04-01
+78,978-0-650-15159-8,Historia económica de México,"Ramírez, Ana",2000,Fondo de Cultura,2018-10-17
+79,9780650151598,historia económica de méxico,"Ramírez, Ana",2000,Fondo de Cultura,2023-08-11
+80,978-9-874-46582-5,Métodos numéricos para ingenieros,"Gutiérrez, Luis",1998,McGraw-Hill,2017-10-26
+81,978-0-173-94828-9,Estadística aplicada a la ingeniería,"Fernández, María",2014,Trillas,2015-02-02
+82,978-9-634-39181-6,Introducción a los sistemas de información,"Salinas, Carmen",2020,McGraw-Hill,2017-11-28
+83,978-7-613-74570-1,Análisis de datos con Python,"Gutiérrez, Luis",2012,Limusa,2016-01-08
+84,978-9-652-71378-0,Gestión de inventarios,"Ramírez, Ana",2016,Limusa,2019-09-16
+85,978-9-891-46421-6,Métodos numéricos para ingenieros,"Del Río, Pedro",2021,Trillas,2016-02-13
+86,978-2-460-14753-4,Historia económica de México,"Del Río, Pedro",2008,Limusa,2016-06-20
+87,978-1-341-29411-7,Manual de control de calidad,"Fernández, María",2001,Pearson,2021-11-15
+88,978-9-191-76925-6,Introducción a los sistemas de información,"Fernández, María",2018,Fondo de Cultura,2025-06-18
+89,978-8-868-28245-5,Historia económica de México,"Fernández, María",2006,Trillas,2016-10-20
+90,978-1-562-65772-9,Introducción a los sistemas de información,"Salinas, Carmen",2008,Trillas,2019-12-10
+91,978-3-678-69039-3,Estadística aplicada a la ingeniería,"Del Río, Pedro",2021,McGraw-Hill,2015-12-14
+92,978-4-434-51146-5,Manual de control de calidad,"Fernández, María",2004,McGraw-Hill,2022-05-12
+93,978-3-666-78066-1,Análisis de datos con Python,"Salinas, Carmen",2010,Fondo de Cultura,2020-03-10
+94,978-0-138-28879-3,Historia económica de México,"Del Río, Pedro",2011,Trillas,2021-06-28
+95,978-7-660-21595-0,Estadística aplicada a la ingeniería,"Gutiérrez, Luis",2020,Pearson,2020-07-05
+96,978-2-190-49742-4,Gestión de inventarios,"Ramírez, Ana",2012,Trillas,2024-04-20
+97,978-9-214-57468-7,Introducción a los sistemas de información,"Ramírez, Ana",2007,Limusa,2023-10-21
+98,978-6-459-15187-6,Introducción a los sistemas de información,"Ramírez, Ana",2015,Limusa,2023-10-21
+99,978-4-381-33194-8,Análisis de datos con Python,"Ramírez, Ana",2022,Pearson,2016-02-11
+100,978-9-968-52847-7,Análisis de datos con Python,"Ramírez, Ana",2025,Pearson,2016-02-11
+101,978-3-353-87672-1,Métodos numéricos para ingenieros,"Del Río, Pedro",1997,Limusa,2017-12-26
+102,9783353876721,MÉTODOS NUMÉRICOS PARA INGENIEROS,"Del Río, Pedro",1997,Limusa,2021-11-21
+103,978-4-876-98634-6,Estadística aplicada a la ingeniería,"Fernández, María",2024,Fondo de Cultura,2018-12-10
+104,978-3-467-11208-7,Historia económica de México,"Ramírez, Ana",2008,Limusa,2024-02-16
+105,978-3-707-23993-4,Análisis de datos con Python,"Ortega, Jorge",1999,Limusa,2020-10-28
+106,978-3-897-52860-7,Manual de control de calidad,"Fernández, María",2000,McGraw-Hill,2020-06-02
+107,978-9-310-10268-7,Métodos numéricos para ingenieros,"Del Río, Pedro",2011,McGraw-Hill,2020-08-11
+108,978-4-569-43938-7,Manual de control de calidad,"Ortega, Jorge",2004,Fondo de Cultura,2015-10-09
+109,978-3-516-25401-8,Introducción a los sistemas de información,"Salinas, Carmen",2023,Pearson,2020-02-15
+110,978-6-750-14099-7,Manual de control de calidad,"Salinas, Carmen",2018,Pearson,2018-09-02
+111,978-4-711-46772-1,Manual de control de calidad,"Del Río, Pedro",2006,McGraw-Hill,2021-09-04
+112,978-6-173-43345-5,Análisis de datos con Python,"Ortega, Jorge",2012,McGraw-Hill,2022-05-20
+113,978-0-240-75690-9,Gestión de inventarios,"Ramírez, Ana",2000,Limusa,2017-02-02
+114,978-9-414-13779-9,Introducción a los sistemas de información,"Gutiérrez, Luis",1998,Trillas,2016-02-02
+115,978-5-694-15486-6,Fundamentos de logística industrial,"Fernández, María",1999,Fondo de Cultura,2023-08-10
+116,978-5-328-54106-3,Gestión de inventarios,"Fernández, María",1997,McGraw-Hill,2024-02-09
+117,978-7-581-56917-5,Fundamentos de logística industrial,"Ramírez, Ana",2024,Fondo de Cultura,2023-10-04
+118,978-8-389-86094-3,Historia económica de México,"Salinas, Carmen",2000,Trillas,2021-11-18
+119,978-1-389-28526-5,Estadística aplicada a la ingeniería,"Ortega, Jorge",2022,Fondo de Cultura,2019-01-14
+120,978-7-229-41965-4,Fundamentos de logística industrial,"Fernández, María",2017,McGraw-Hill,2017-05-14

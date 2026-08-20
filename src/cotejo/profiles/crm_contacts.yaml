@@ -1,0 +1,97 @@
+# =============================================================================
+# Perfil: contactos y clientes
+#
+# Dominio de nombres propios: la normalización tiene que ser MENOS agresiva.
+# La eñe se conserva (PEÑA y PENA son apellidos distintos) y el bloqueo es
+# fonético, porque los nombres se escriben mal de formas predecibles.
+# =============================================================================
+meta:
+  name: crm_contacts
+  description: >
+    Cartera de clientes o proveedores. Identificadores fiscales cuando existen,
+    nombres cuando no. Normalización conservadora y bloqueo fonético.
+  author: Cotejo
+  version: "1.0"
+
+mode: deduplicate
+
+fields:
+  - column: id
+    role: key
+
+  - column: identificador_fiscal
+    role: code
+    description: RFC, NIF, CUIT. Si coincide, no hay más que discutir.
+    normalize: [trim, uppercase, strip_accents, strip_punctuation, collapse_spaces]
+    extract: [canonical_codes]
+
+  - column: nombre
+    role: text
+    description: Razón social o nombre completo.
+    normalize:
+      - trim
+      - strip_invisible
+      - unify_quotes
+      - uppercase
+      - { rule: strip_accents, params: { keep_enye: true } }
+      - { rule: strip_punctuation, params: { keep: "&" } }
+      - { rule: expand_abbreviations, params: { mapping: { "SA DE CV": "SA", "S.A.": "SA" } } }
+      - collapse_spaces
+    extract:
+      - { extractor: tokens, params: { min_length: 3 } }
+
+  - column: correo
+    role: code
+    normalize: [trim, lowercase, collapse_spaces]
+    extract: []
+
+  - column: telefono
+    role: code
+    normalize:
+      - trim
+      - { rule: regex_replace, params: { pattern: "[^0-9]", replacement: "" } }
+    extract: []
+
+  - column: ciudad
+    role: attribute
+
+  - column: alta
+    role: date
+
+blocking:
+  - { blocker: phonetic, column: nombre }
+  - { blocker: token, column: nombre }
+  - { blocker: exact, column: correo }
+max_block_size: 300
+
+vetoes:
+  - rule: attribute_differs
+    params: { column: identificador_fiscal }
+  - rule: regex_veto
+    params:
+      column: nombre
+      pattern: "\\b(JR|SR|II|III)\\b"
+      mode: differs
+
+scoring:
+  mode: additive
+  signals:
+    - { name: same_tax_id, comparator: exact, column: identificador_fiscal, points: 70 }
+    - { name: same_email, comparator: exact, column: correo, points: 60 }
+    - { name: same_phone, comparator: exact, column: telefono, points: 40 }
+    - { name: name_similarity, comparator: jaro_winkler, column: nombre, threshold: 0.90, points: 35 }
+    - { name: same_city, comparator: exact, column: ciudad, points: 10 }
+  bonuses:
+    - { when_signals: 2, points: 10 }
+  cap: 100
+
+thresholds:
+  safe_duplicate: 90
+  review: 65
+  minimum_report: 50
+
+grouping:
+  max_members: 5
+  regroup_threshold: 85
+  hard_cap: 10
+  canonical_by: oldest_date

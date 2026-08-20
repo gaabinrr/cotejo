@@ -1,0 +1,31 @@
+# =============================================================================
+# Ejemplo de perfil con reglas propias.
+#
+#   cotejo validate examples/perfil_propio.yaml
+#   cotejo explain  examples/perfil_propio.yaml -c talla -v "chica"
+#
+# Las rutas de 'plugins' se interpretan relativas a este archivo.
+# =============================================================================
+meta:
+  name: ropa
+  description: Catálogo de prendas, donde la talla es el discriminador principal.
+  version: "1.0"
+
+plugins: [reglas_propias.py]
+
+fields:
+  - { column: id, role: key }
+  - { column: sku, role: code }
+  - { column: descripcion, role: text }
+  - { column: talla, role: attribute, normalize: [trim, uppercase, normalizar_talla] }
+  - { column: color, role: attribute }
+  - { column: alta, role: date }
+
+vetoes:
+  - { rule: talla_diferente, params: { column: talla } }
+  - { rule: attribute_differs, params: { column: color } }
+
+thresholds:
+  safe_duplicate: 92
+  review: 75
+  minimum_report: 60

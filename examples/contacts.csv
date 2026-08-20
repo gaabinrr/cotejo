@@ -1,0 +1,121 @@
+﻿id,identificador_fiscal,nombre,correo,telefono,ciudad,alta
+1,QZUS730885J65,Patricia González Peña,patricia.gonzalez.pena@empresa.mx,342-206-3529,Querétaro,2015-04-05
+2,OMTQ726719I57,Grupo Martínez SA de CV,grupo.martinez.sa.de.cv@correo.mx,359-170-6807,Monterrey,2016-06-02
+3,OMTQ726719I57,GRUPO MARTINEZ SA DE CV,grupo.martinez.sa.de.cv@correo.mx,(516) 428-5098,Monterrey,2015-02-19
+4,CWCA909048H64,Rosa Martínez Rodríguez,rosa.martinez.rodriguez@empresa.mx,(315) 408-3934,Monterrey,2020-01-21
+5,WFWP818063B68,Carmen Peña Sánchez,carmen.pena.sanchez@ejemplo.com,(437) 915-5800,Puebla,2023-10-03
+6,VEXT842309A91,Ana González Ramírez,ana.gonzalez.ramirez@ejemplo.com,689-854-2945,Guadalajara,2017-01-09
+7,VEXT842309A91,ANA GONZALEZ RAMIREZ,ana.gonzalez.ramirez@ejemplo.com,689-854-2945,Guadalajara,2016-02-19
+8,AURW819947F91,Miguel Hernández Hernández,miguel.hernandez.hernand@correo.mx,752 299 9498,Guadalajara,2015-01-25
+9,IRHY810640D54,José Ramírez Velásquez,jose.ramirez.velasquez@ejemplo.com,(739) 338-1388,Guadalajara,2018-11-28
+10,IRES903558E92,Patricia Rodríguez Rodríguez,patricia.rodriguez.rodri@empresa.mx,807-246-1778,Guadalajara,2022-01-06
+11,DJCR778634C92,Rosa Ramírez Peña,rosa.ramirez.pena@empresa.mx,704-636-6711,León,2016-02-09
+12,XZKW724101H20,Carmen Peña Rodríguez,carmen.pena.rodriguez@empresa.mx,(562) 238-8834,Toluca,2016-06-20
+13,QNXI794014F20,Carmen Hernández Hernández,carmen.hernandez.hernand@ejemplo.com,709-838-1008,León,2017-09-07
+14,COLQ897499I36,Grupo Martínez SA de CV,grupo.martinez.sa.de.cv@ejemplo.com,577-413-3176,León,2019-09-22
+15,BSZW798476I53,Rosa Ramírez Velásquez,rosa.ramirez.velasquez@ejemplo.com,(374) 984-7002,Puebla,2024-02-14
+16,YLTQ700529H73,Jorge Ramírez Peña,jorge.ramirez.pena@ejemplo.com,821 850 6907,Puebla,2020-03-05
+17,HKXR973012E97,Servicios Peña SA de CV,servicios.pena.sa.de.cv@empresa.mx,(979) 893-3542,Querétaro,2020-03-11
+18,OPMU955867B61,Distribuidora Velásquez SA de CV,distribuidora.velasquez.@empresa.mx,758-916-5088,Monterrey,2016-03-24
+19,QTHU974464I25,Juan Ramírez Sánchez,juan.ramirez.sanchez@correo.mx,817 412 5333,Guadalajara,2020-10-09
+20,ELCB711475F96,Patricia Peña Ramírez,patricia.pena.ramirez@ejemplo.com,543 257 8515,Monterrey,2016-05-28
+21,OJGF841804G18,Miguel González Sánchez,miguel.gonzalez.sanchez@ejemplo.com,462 850 5188,Toluca,2015-11-13
+22,OJGF841804G18,Miguel González Sánchez,miguel.gonzalez.sanchez@ejemplo.com,(693) 740-3226,Toluca,2020-11-20
+23,ZIMD914308G21,Grupo Martínez SA de CV,grupo.martinez.sa.de.cv@correo.mx,841-289-9994,Monterrey,2025-05-24
+24,KCZD803364E40,Servicios Velásquez SA de CV,servicios.velasquez.sa.d@empresa.mx,444-113-9706,Monterrey,2019-12-19
+25,SBFG908194F43,José Sánchez Rodríguez,jose.sanchez.rodriguez@ejemplo.com,823 322 1809,Puebla,2023-12-28
+26,JLPG977885A14,Rosa Sánchez Martínez,rosa.sanchez.martinez@correo.mx,(326) 532-3658,Guadalajara,2019-07-27
+27,EDKO715221E92,Ana González Peña,ana.gonzalez.pena@ejemplo.com,830 385 4099,Guadalajara,2021-03-25
+28,OZJR895169J17,José Velásquez Velásquez,jose.velasquez.velasquez@correo.mx,919-961-2206,Querétaro,2017-02-04
+29,QIBN719025I72,Comercializadora Peña SA de CV,comercializadora.pena.sa@correo.mx,(316) 383-9482,Monterrey,2016-05-24
+30,QIBN719025I72,Comercializadora Peña SA de CB,comercializadora.pena.sa@correo.mx,(316) 383-9482,Monterrey,2017-12-24
+31,QNTA705161B70,María Velásquez Peña,maria.velasquez.pena@ejemplo.com,350 359 8863,León,2021-08-04
+32,RIFN910839H47,Distribuidora Velásquez SA de CV,distribuidora.velasquez.@correo.mx,491 674 3301,León,2021-11-26
+33,VUNO948251C77,María González González,maria.gonzalez.gonzalez@empresa.mx,603-306-6968,Monterrey,2020-08-27
+34,RNWH955405E41,Ana Martínez González,ana.martinez.gonzalez@empresa.mx,(655) 794-7669,Monterrey,2015-05-10
+35,RNWH955405E41,Ana Martinez Gonzalez,,231 528 4486,Monterrey,2018-04-14
+36,XXRZ947399I93,Juan Peña Ramírez,juan.pena.ramirez@empresa.mx,(874) 233-6763,Querétaro,2015-10-20
+37,OSDT990833F28,Distribuidora Velásquez SA de CV,distribuidora.velasquez.@empresa.mx,732 231 2896,Querétaro,2018-08-28
+38,UYHV739106B41,Patricia Hernández Peña,patricia.hernandez.pena@empresa.mx,881 452 7613,Querétaro,2015-05-15
+39,ODTD839150J90,Patricia Hernández Peña JR,patricia.hernandez.pena.@ejemplo.com,655-534-5715,Querétaro,2015-05-15
+40,SUKH982745B35,María Martínez Martínez,maria.martinez.martinez@ejemplo.com,807 709 8581,León,2020-03-25
+41,FFLS928545G96,Distribuidora Ramírez SA de CV,distribuidora.ramirez.sa@correo.mx,320 355 6347,Guadalajara,2015-08-28
+42,ILVN843118A78,Jorge Rodríguez Martínez,jorge.rodriguez.martinez@correo.mx,(305) 785-8024,Monterrey,2024-11-02
+43,IPQT807940F27,Ana Rodríguez Sánchez,ana.rodriguez.sanchez@ejemplo.com,334-521-4667,Puebla,2015-07-26
+44,FOBB721858E89,Juan Velásquez Martínez,juan.velasquez.martinez@empresa.mx,847 173 4661,León,2024-06-06
+45,FARB962887B71,Industrias Peña SA de CV,industrias.pena.sa.de.cv@ejemplo.com,744-198-6635,Toluca,2015-09-16
+46,LHLE885853I22,Distribuidora Velásquez SA de CV,distribuidora.velasquez.@empresa.mx,295 862 6403,León,2015-02-02
+47,TKEU922534E81,Juan Martínez Ramírez,juan.martinez.ramirez@correo.mx,726-798-2848,León,2016-02-26
+48,TKEU922534E81,Guan Martínez Ramírez,juan.martinez.ramirez@correo.mx,726-798-2848,León,2015-02-09
+49,SYIX914448D23,Carmen Peña Sánchez,carmen.pena.sanchez@ejemplo.com,(674) 582-6946,Monterrey,2025-03-12
+50,SYIX914448D23,Carmen Peña Sanches,carmen.pena.sanchez@ejemplo.com,329 341 3426,Monterrey,2022-05-26
+51,BXSC967801G55,Miguel Sánchez Ramírez,miguel.sanchez.ramirez@correo.mx,580-667-9781,Guadalajara,2020-06-28
+52,HCST930503I93,José Peña Peña,jose.pena.pena@empresa.mx,669 210 8392,Toluca,2021-10-17
+53,HSOG880584A62,Luis Velásquez Rodríguez,luis.velasquez.rodriguez@empresa.mx,(798) 913-3415,Querétaro,2019-06-25
+54,ILSU854395H40,Comercializadora Sánchez SA de CV,comercializadora.sanchez@empresa.mx,300-736-7954,Querétaro,2017-05-11
+55,ILSU854395H40,Comercializadora Sanchez SA de CB,,(579) 969-2616,Querétaro,2022-09-03
+56,NEUM897521I26,Juan Martínez Peña,juan.martinez.pena@ejemplo.com,(490) 154-3287,Guadalajara,2018-10-19
+57,OBBX981184J93,Industrias Peña SA de CV,industrias.pena.sa.de.cv@ejemplo.com,(629) 459-1648,Monterrey,2019-05-09
+58,DKES871491H48,Industrias Rodríguez SA de CV,industrias.rodriguez.sa.@correo.mx,466 353 2331,Toluca,2016-03-24
+59,VUCI919782F72,Ana Rodríguez Ramírez,ana.rodriguez.ramirez@empresa.mx,957 419 7033,Monterrey,2018-06-01
+60,PTTY843355C34,Industrias Rodríguez SA de CV,industrias.rodriguez.sa.@empresa.mx,509 577 2845,Querétaro,2024-07-23
+61,KIKK723570G97,Ana Peña Sánchez,ana.pena.sanchez@correo.mx,851-310-1033,Monterrey,2025-05-12
+62,JJOI945637H72,Distribuidora Hernández SA de CV,distribuidora.hernandez.@ejemplo.com,493-507-1251,León,2021-02-17
+63,XMUB942018J84,María Sánchez Hernández,maria.sanchez.hernandez@ejemplo.com,274-474-5835,León,2020-05-20
+64,RMCI887210G49,Miguel Rodríguez Velásquez,miguel.rodriguez.velasqu@correo.mx,(861) 862-8925,Monterrey,2017-01-05
+65,BXBD861090A84,Grupo Rodríguez SA de CV,grupo.rodriguez.sa.de.cv@ejemplo.com,294 170 1898,Toluca,2018-03-12
+66,NYWS897553B55,Rosa Sánchez Velásquez,rosa.sanchez.velasquez@ejemplo.com,(461) 428-6967,Guadalajara,2016-05-28
+67,WLLD949153I88,Servicios Sánchez SA de CV,servicios.sanchez.sa.de.@ejemplo.com,991 635 6443,León,2023-05-19
+68,VUUX739457B46,Distribuidora Martínez SA de CV,distribuidora.martinez.s@ejemplo.com,(690) 806-9137,Querétaro,2015-07-20
+69,IIJF862325G65,Rosa Hernández Martínez,rosa.hernandez.martinez@ejemplo.com,(607) 975-1093,Puebla,2017-09-22
+70,JVTC953720C28,Comercializadora Peña SA de CV,comercializadora.pena.sa@empresa.mx,(600) 390-3493,Puebla,2019-07-15
+71,XBDX718538D33,José Martínez Hernández,jose.martinez.hernandez@empresa.mx,(575) 494-3170,León,2024-08-28
+72,JEUJ743038G58,Distribuidora Ramírez SA de CV,distribuidora.ramirez.sa@ejemplo.com,871 759 6923,Monterrey,2016-02-09
+73,ENUR823820D35,María González Martínez,maria.gonzalez.martinez@ejemplo.com,741-832-5595,León,2024-08-22
+74,VIWM708021G54,Distribuidora Sánchez SA de CV,distribuidora.sanchez.sa@correo.mx,286-547-1290,Puebla,2019-03-26
+75,IRGS731584C90,Carmen González Sánchez,carmen.gonzalez.sanchez@correo.mx,(337) 672-7737,Monterrey,2025-11-20
+76,LISF927398A96,Carmen González Sánchez JR,carmen.gonzalez.sanchez.@correo.mx,(401) 902-2220,Monterrey,2025-11-20
+77,WUXP948201E74,Rosa Rodríguez Martínez,rosa.rodriguez.martinez@ejemplo.com,732 224 7787,Toluca,2022-10-19
+78,HSIB732188F21,Miguel Hernández Rodríguez,miguel.hernandez.rodrigu@empresa.mx,274-340-7715,Guadalajara,2025-07-20
+79,JLLZ758257E56,Jorge Ramírez Sánchez,jorge.ramirez.sanchez@correo.mx,342 588 4410,Querétaro,2017-10-08
+80,GREX769063G87,Patricia Ramírez Martínez,patricia.ramirez.martine@correo.mx,(815) 467-7800,Querétaro,2021-08-26
+81,EMOJ933579J18,Distribuidora Sánchez SA de CV,distribuidora.sanchez.sa@ejemplo.com,953-581-7499,Monterrey,2024-01-08
+82,YIZU848225B95,Patricia Ramírez Velásquez,patricia.ramirez.velasqu@ejemplo.com,507 100 7150,Guadalajara,2015-07-19
+83,ZJRI720893J41,Luis Velásquez Ramírez,luis.velasquez.ramirez@ejemplo.com,(544) 675-5744,Monterrey,2020-08-13
+84,PSPO966790F48,Rosa Peña Sánchez,rosa.pena.sanchez@correo.mx,881 600 1391,Toluca,2021-06-17
+85,OELG817828C47,Miguel González Peña,miguel.gonzalez.pena@empresa.mx,(529) 389-5076,Guadalajara,2016-07-11
+86,VUEM741826H45,Industrias Velásquez SA de CV,industrias.velasquez.sa.@ejemplo.com,(506) 142-6305,Guadalajara,2018-12-22
+87,BZKK794108G75,Jorge Ramírez Velásquez,jorge.ramirez.velasquez@correo.mx,(950) 928-1004,Querétaro,2021-12-23
+88,FGYE939183D72,Rosa Sánchez Peña,rosa.sanchez.pena@empresa.mx,387-914-7686,León,2024-03-25
+89,EESR805642F48,Industrias Martínez SA de CV,industrias.martinez.sa.d@ejemplo.com,(940) 709-5080,Toluca,2022-03-06
+90,UWDQ959133E35,María González Hernández,maria.gonzalez.hernandez@ejemplo.com,(722) 556-6517,León,2015-02-15
+91,CMLH970680C35,Industrias Sánchez SA de CV,industrias.sanchez.sa.de@empresa.mx,646-634-6902,Toluca,2022-12-10
+92,ULJW776047G65,Grupo González SA de CV,grupo.gonzalez.sa.de.cv@empresa.mx,(501) 268-3489,León,2021-04-17
+93,RFLB749802G17,Juan González Rodríguez,juan.gonzalez.rodriguez@empresa.mx,(584) 769-5147,Monterrey,2015-02-09
+94,EOPC863044B80,Miguel Velásquez Peña,miguel.velasquez.pena@correo.mx,383 969 9585,Puebla,2025-07-11
+95,EOPC863044B80,MIGUEL VELASQUEZ PEÑA,,383 969 9585,Puebla,2016-07-01
+96,PFOE842027D30,Distribuidora Velásquez SA de CV,distribuidora.velasquez.@correo.mx,(831) 602-5785,Toluca,2025-11-07
+97,YXXJ768042F53,Miguel Ramírez González,miguel.ramirez.gonzalez@empresa.mx,757-218-4179,Guadalajara,2015-01-17
+98,BDYK874029E79,Comercializadora Velásquez SA de CV,comercializadora.velasqu@ejemplo.com,(585) 426-3792,Querétaro,2017-07-07
+99,HHXL844866H58,Servicios Rodríguez SA de CV,servicios.rodriguez.sa.d@empresa.mx,765 227 2909,Guadalajara,2024-01-01
+100,RWIS810426I19,Luis Rodríguez Hernández,luis.rodriguez.hernandez@correo.mx,515-859-3473,Puebla,2020-09-13
+101,IAZH916351G52,María Ramírez Velásquez,maria.ramirez.velasquez@correo.mx,882 600 8770,Monterrey,2022-08-02
+102,IBCH811480F79,Distribuidora Sánchez SA de CV,distribuidora.sanchez.sa@correo.mx,(974) 594-8471,Guadalajara,2024-08-20
+103,IBCH811480F79,DISTRIBUIDORA SANCHEZ SA DE CB,distribuidora.sanchez.sa@correo.mx,(669) 870-7041,Guadalajara,2019-07-19
+104,OYZE832828I73,Luis González Peña,luis.gonzalez.pena@ejemplo.com,766 417 1801,Toluca,2024-03-11
+105,OYZE832828I73,Luis Gonzalez Peña,luis.gonzalez.pena@ejemplo.com,766 417 1801,Toluca,2022-05-21
+106,IGSA942675F57,María Martínez Ramírez,maria.martinez.ramirez@correo.mx,303 971 2709,León,2016-03-14
+107,LHTG867316E95,Ana González Ramírez,ana.gonzalez.ramirez@correo.mx,894-771-2257,Puebla,2018-05-26
+108,VGEX860029C78,Grupo Velásquez SA de CV,grupo.velasquez.sa.de.cv@empresa.mx,845-802-9384,León,2018-01-04
+109,DNBK977261B90,Juan González Velásquez,juan.gonzalez.velasquez@empresa.mx,447-736-1217,Querétaro,2018-12-02
+110,DNBK977261B90,Guan Gonzalez Velasquez,juan.gonzalez.velasquez@empresa.mx,(262) 494-4541,Querétaro,2019-10-02
+111,VXHO804229J76,Comercializadora Martínez SA de CV,comercializadora.martine@empresa.mx,784-937-8167,Monterrey,2025-11-05
+112,PAAU793477J67,Miguel Peña Ramírez,miguel.pena.ramirez@ejemplo.com,587-814-2255,Querétaro,2015-09-01
+113,PAAU793477J67,Miguel Peña Ramíres,,587-814-2255,Querétaro,2024-04-05
+114,LJCG741189H63,María González Ramírez,maria.gonzalez.ramirez@correo.mx,222 730 4422,Guadalajara,2022-06-05
+115,RRFT782503J27,Comercializadora Sánchez SA de CV,comercializadora.sanchez@ejemplo.com,901 149 8466,Monterrey,2016-12-16
+116,WJXH883541J85,Carmen Peña Sánchez,carmen.pena.sanchez@empresa.mx,528-805-6360,Puebla,2020-08-27
+117,OXGF796080G98,Industrias González SA de CV,industrias.gonzalez.sa.d@ejemplo.com,602-401-8193,Querétaro,2017-02-28
+118,YWJP903325D81,Juan Sánchez Sánchez,juan.sanchez.sanchez@ejemplo.com,455 449 3447,Puebla,2018-05-09
+119,ZAWU921945J57,José González Sánchez,jose.gonzalez.sanchez@ejemplo.com,564-112-7047,Puebla,2018-01-15
+120,QJVD956294D18,Miguel Ramírez González,miguel.ramirez.gonzalez@ejemplo.com,(842) 483-5413,Guadalajara,2019-08-05

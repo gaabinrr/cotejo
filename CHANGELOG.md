@@ -1,0 +1,98 @@
+# Historial de cambios
+
+El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y las versiones,
+[versionado semántico](https://semver.org/lang/es/).
+
+## [0.7.0] — 2026-08-20
+
+### Añadido
+
+- **Caché de registros normalizados** dentro del archivo `.cotejo`. Al volver a abrir un
+  catálogo, si ni los datos ni la normalización cambiaron, el trabajo no se rehace: sobre 20 000
+  filas, 2.6 s pasan a 0.6 s. La huella se calcula sobre el contenido del archivo y sobre la
+  parte del perfil que interviene en preparar registros, así que **mover un umbral no invalida
+  nada** — que es justo lo que uno hace todo el rato al calibrar.
+- `cotejo project ARCHIVO --forget-cache` para borrarla, y el resumen del proyecto la muestra.
+- `Engine.run(..., prepared=...)`: el motor acepta registros ya normalizados sin saber de dónde
+  salieron. Es el punto por donde entra la caché sin que el núcleo sepa que existe SQLite.
+- **Ejecutable de Windows** (`Cotejo.exe`, un solo archivo, sin instalación) construido con
+  PyInstaller: receta en `packaging/`, `python tools/build_exe.py` para hacerlo en casa, e icono
+  generado con `tools/make_icon.py`.
+- Flujo de publicación (`.github/workflows/release.yml`): al etiquetar una versión construye el
+  paquete, lo publica en PyPI con publicación de confianza, construye el ejecutable de Windows y
+  lo adjunta a la publicación de GitHub.
+- [`docs/instalar.md`](docs/instalar.md) con las tres formas de instalarlo.
+
+### Cambiado
+
+- Esquema del proyecto en la versión 2. Un `.cotejo` de la versión anterior **se abre igual** y
+  se pone al día solo, sin perder decisiones.
+- Metadatos del paquete completos para PyPI, y marcador `py.typed`.
+
+## [0.6.0] — 2026-08-20
+
+### Añadido
+
+- **Los tres modos sobre el mismo motor**: `deduplicate` (limpiar un catálogo), `link` (cruzar
+  dos archivos) y `search` (buscar dentro de uno). En el sistema original en VBA esto eran tres
+  módulos con su propia copia de las reglas; que aquí sea el mismo motor es lo que garantiza que
+  buscar y detectar duplicados opinen lo mismo.
+- `cotejo link` y `cotejo search`, con `--top-n`, `--min-score`, `--show` y `--only-missing`.
+- Informe de coincidencias con **una fila por consulta, incluidas las que no encontraron nada**.
+- Selector de modo en la aplicación y revisión con una rama por consulta.
+- [`docs/buscar-en-otro-catalogo.md`](docs/buscar-en-otro-catalogo.md) y
+  `examples/lista_proveedor.csv`.
+
+### Cambiado
+
+- Cada registro lleva su origen: al cruzar dos archivos, `consulta:1` y `catalogo:1` no son el
+  mismo registro aunque compartan la clave. En los informes se escribe la clave original.
+- La explicación en lenguaje común nombra cada lado: «consulta 1 y catálogo 1».
+
+## [0.5.0] — 2026-08-19
+
+### Añadido
+
+- El proyecto guardado en un archivo `.cotejo` (SQLite): fuentes, historial de perfiles,
+  ejecuciones y **las decisiones de quien revisa**.
+- Revisión de lo que descartó cada veto, con una muestra por regla: sin eso, un veto mal
+  calibrado trabaja en silencio.
+- Ajuste asistido de umbrales y diagnóstico de reglas a partir de lo revisado.
+- `cotejo project` y `cotejo doctor`.
+
+## [0.4.0] — 2026-08-19
+
+### Añadido
+
+- Catálogos sintéticos de cuatro dominios con la respuesta sembrada aparte, y `cotejo evaluate`
+  para medir recuperación y precisión.
+- Documentación: recorrido completo, guía de perfiles y guía de reglas propias.
+
+## [0.3.0] — 2026-08-18
+
+### Añadido
+
+- Aplicación de escritorio en PySide6: datos, mapeo, ajustes, ejecución, revisión y exportación,
+  más el laboratorio de reglas.
+- Explicación de cada par en lenguaje común, con el detalle técnico a un clic.
+
+## [0.2.0] — 2026-08-18
+
+### Añadido
+
+- Motor completo: bloqueo, comparadores, vetos, puntaje con rescates, agrupamiento y CLI.
+
+## [0.1.0] — 2026-08-17
+
+### Añadido
+
+- Núcleo: modelo de roles de campo, catálogo de reglas extensible, perfiles validados y
+  normalización con traza paso a paso.
+
+[0.7.0]: https://github.com/gabinoruizramirez/cotejo/releases/tag/v0.7.0
+[0.6.0]: https://github.com/gabinoruizramirez/cotejo/releases/tag/v0.6.0
+[0.5.0]: https://github.com/gabinoruizramirez/cotejo/releases/tag/v0.5.0
+[0.4.0]: https://github.com/gabinoruizramirez/cotejo/releases/tag/v0.4.0
+[0.3.0]: https://github.com/gabinoruizramirez/cotejo/releases/tag/v0.3.0
+[0.2.0]: https://github.com/gabinoruizramirez/cotejo/releases/tag/v0.2.0
+[0.1.0]: https://github.com/gabinoruizramirez/cotejo/releases/tag/v0.1.0

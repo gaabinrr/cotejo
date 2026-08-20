@@ -1,0 +1,81 @@
+# =============================================================================
+# Casos golden de normalización.
+#
+# Cada caso documenta POR QUÉ el resultado es el correcto. Son a la vez prueba
+# de regresión y documentación viva: cuando alguien se pregunte por qué una
+# regla hace lo que hace, la respuesta está aquí y está verificada.
+#
+# Muchos provienen de un catálogo industrial real de ~270 000 registros, donde
+# cada regla se añadió para resolver un falso positivo o un falso negativo
+# concreto.
+# =============================================================================
+
+- rule: trim
+  cases:
+    - { input: "  TORNILLO  ", expected: "TORNILLO", why: "espacios de captura al pegar desde otra hoja" }
+
+- rule: collapse_spaces
+  cases:
+    - { input: "A    B", expected: "A B", why: "el tabulador y los espacios múltiples son ruido" }
+    - { input: "A\tB\nC", expected: "A B C", why: "las celdas exportadas traen saltos de línea dentro" }
+
+- rule: strip_invisible
+  cases:
+    - { input: "A​B", expected: "AB", why: "el espacio de ancho cero rompe la igualdad sin verse" }
+    - { input: "A B", expected: "A B", why: "el espacio duro de SAP debe volverse espacio normal" }
+    - { input: "﻿CODIGO", expected: "CODIGO", why: "la marca BOM se cuela al exportar desde Excel" }
+
+- rule: unify_dashes
+  cases:
+    - { input: "A–B", expected: "A-B", why: "el guion largo se captura al copiar de Word" }
+    - { input: "A−B", expected: "A-B", why: "el signo menos matemático parece un guion" }
+
+- rule: strip_accents
+  cases:
+    - { input: "VÁLVULA", expected: "VALVULA", why: "el mismo material se captura con y sin acento" }
+    - { input: "PEÑA", expected: "PENA", why: "por omisión la eñe también se reduce" }
+- rule: strip_accents
+  params: { keep_enye: true }
+  cases:
+    - { input: "PEÑA", expected: "PEÑA", why: "en nombres propios PEÑA y PENA son apellidos distintos" }
+
+- rule: decimal_comma_to_dot
+  cases:
+    - { input: "40X8,7", expected: "40X8.7", why: "coma decimal entre dígitos: es un número" }
+    - { input: "MM, 84", expected: "MM, 84", why: "coma seguida de espacio: separa elementos, no decimales" }
+    - { input: "LJZT,2.7", expected: "LJZT,2.7", why: "letra antes de la coma: no es un decimal" }
+
+- rule: contextual_dot
+  cases:
+    - { input: "NR.39", expected: "NR 39", why: "punto entre letra y dígito: separa, no decimaliza" }
+    - { input: "CILINDRO.", expected: "CILINDRO ", why: "punto final: puntuación" }
+    - { input: "2.5 MM", expected: "2.5 MM", why: "punto entre dígitos: es un decimal, se conserva" }
+    - { input: "2.1.7", expected: "2.1.7", why: "versión con puntos entre dígitos: se conserva entera" }
+
+- rule: merge_alphanumeric_segments
+  cases:
+    - { input: "39-D-1301", expected: "39D1301", why: "todos los tramos son código: es un identificador partido" }
+    - { input: "66-38D", expected: "6638D", why: "ambos tramos traen dígitos" }
+    - { input: "30-MM", expected: "30-MM", why: "MM son dos letras sin dígito: es una unidad, no código" }
+    - { input: "MOTOR-BOMBA", expected: "MOTOR-BOMBA", why: "palabra compuesta real: no se toca" }
+    - { input: "AC-DC", expected: "AC-DC", why: "siglas de dos letras: no son código partido" }
+
+- rule: expand_abbreviations
+  params: { mapping: { "P/": "PARA ", "TORN": "TORNILLO" } }
+  cases:
+    - { input: "TORN. P/CILINDRO", expected: "TORNILLO. PARA CILINDRO", why: "la barra ya delimita: P/ expande aunque siga una letra" }
+    - { input: "TORNEADO", expected: "TORNEADO", why: "TORN no debe expandir dentro de otra palabra" }
+
+- rule: replace_chars
+  params: { mapping: { "#": "-", " / ": ";" } }
+  cases:
+    - { input: "A05B-2255-C101#EGN", expected: "A05B-2255-C101-EGN", why: "la almohadilla se usa como separador alternativo al guion" }
+    - { input: "M-066-68 / 4210-2089-87", expected: "M-066-68;4210-2089-87", why: "la barra con espacios separa dos códigos distintos" }
+
+- rule: strip_degree_sign
+  cases:
+    - { input: "T 90°C", expected: "T 90 C", why: "el símbolo de grado no discrimina y estorba a la tokenización" }
+
+- rule: remove_stopwords
+  cases:
+    - { input: "TORNILLO DE CABEZA PARA EL MOTOR", expected: "TORNILLO CABEZA MOTOR", why: "las partículas aparecen en todo el catálogo y no discriminan" }

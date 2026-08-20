@@ -1,0 +1,130 @@
+name: publicar
+
+# Se dispara al etiquetar una versión:
+#
+#     git tag -a v0.7.0 -m "Cotejo 0.7.0" && git push origin v0.7.0
+#
+# y hace las tres cosas que hay que hacer para publicar: el paquete a PyPI, el
+# ejecutable de Windows para quien no tiene Python, y la publicación en GitHub
+# con el ejecutable adjunto.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  paquete:
+    name: Construir el paquete
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: La etiqueta y la versión del paquete coinciden
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          python - <<'PY'
+          import os, re, pathlib, sys
+          tag = os.environ["GITHUB_REF_NAME"].lstrip("v")
+          texto = pathlib.Path("pyproject.toml").read_text(encoding="utf-8")
+          version = re.search(r'^version = "([^"]+)"', texto, re.M).group(1)
+          if tag != version:
+              sys.exit(f"La etiqueta dice {tag} y el pyproject dice {version}. Corrige uno de los dos.")
+          print(f"versión {version}, de acuerdo con la etiqueta")
+          PY
+
+      - name: Construir sdist y wheel
+        run: |
+          python -m pip install --upgrade pip build twine
+          python -m build
+          twine check --strict dist/*
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: paquete
+          path: dist/*
+
+  ejecutable:
+    name: Construir el ejecutable de Windows
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[gui]" pyinstaller
+
+      - name: Construir
+        run: python tools/build_exe.py
+
+      # El ejecutable es una aplicación de ventana: no escribe en la consola y
+      # PowerShell no lo espera. Se lanza con -Wait y se mira el código de
+      # salida, que es lo único que aquí se puede mirar.
+      - name: Comprobar que se llevó todo
+        run: |
+          $p = Start-Process -FilePath dist\Cotejo.exe -ArgumentList '--comprobar' -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "Al ejecutable le falta algo (código $($p.ExitCode))" }
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cotejo-windows
+          path: dist/Cotejo.exe
+
+  pypi:
+    name: Publicar en PyPI
+    needs: [paquete, ejecutable]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      # Publicación de confianza: PyPI verifica que este flujo, de este
+      # repositorio, es quien dice ser. No hay ningún token guardado en
+      # ninguna parte, que es justo la gracia.
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: paquete
+          path: dist
+
+      - uses: pypa/gh-action-pypi-publish@release/v1
+
+  publicacion:
+    name: Publicación en GitHub
+    needs: [paquete, ejecutable]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: cotejo-windows
+          path: entrega
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: paquete
+          path: entrega
+
+      - name: Crear la publicación con el ejecutable adjunto
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" entrega/* \
+            --title "Cotejo $GITHUB_REF_NAME" \
+            --generate-notes \
+            || gh release upload "$GITHUB_REF_NAME" entrega/* --clobber

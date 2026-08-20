@@ -1,0 +1,112 @@
+# =============================================================================
+# Perfil: inventario de tienda
+#
+# El caso contrario al industrial: aquí el código de referencia se REPITE entre
+# presentaciones del mismo producto, así que no puede ser la evidencia
+# principal. Lo que decide son el tamaño y el multipack.
+# =============================================================================
+meta:
+  name: retail_inventory
+  description: >
+    Catálogo de abarrotes. Mismo producto y misma referencia en distintas
+    presentaciones: el tamaño y la cantidad por paquete son los verdaderos
+    discriminadores.
+  author: Cotejo
+  version: "1.0"
+
+mode: deduplicate
+
+fields:
+  - column: id
+    role: key
+
+  - column: referencia
+    role: code
+    description: Se repite entre presentaciones; identifica la familia, no el artículo.
+
+  - column: descripcion
+    role: text
+
+  - column: marca
+    role: attribute
+    description: Dos marcas distintas nunca son el mismo artículo.
+
+  - column: presentacion
+    role: measure
+    extract:
+      - extractor: measures
+        params:
+          units: [ML, L, G, KG, PZ, OZ, LB]
+          equivalences: { GR: G, GRS: G, LT: L, PZAS: PZ, PIEZAS: PZ }
+
+  - column: existencia
+    role: quantity
+
+  - column: alta
+    role: date
+
+  - column: tienda
+    role: partition
+    scope: ignore
+    description: >
+      Se compara todo contra todo. Cambiar esto a 'across' limitaría la búsqueda
+      a duplicados entre tiendas distintas, y con ello se perderían los que están
+      dentro de una misma tienda: sobre el catálogo sintético eso cuesta un tercio
+      de los duplicados reales. Es una opción legítima, pero hay que tomarla a
+      sabiendas.
+
+blocking:
+  # El código canónico es la clave más precisa: agrupa las tres formas de
+  # escribir la misma referencia y forma bloques pequeños.
+  - { blocker: feature, column: referencia, feature: canonical_codes }
+  # Un prefijo corto como "REF-" lo comparte todo el catálogo y no sirve de
+  # nada; hay que llegar a la parte que distingue.
+  - { blocker: prefix, column: referencia, params: { n: 7 } }
+  - { blocker: token, column: descripcion }
+max_block_size: 500
+
+vetoes:
+  - rule: measure_differs
+    params: { column: presentacion, tolerance: 0.0 }
+  - rule: unit_differs
+    params: { column: presentacion }
+  - rule: attribute_differs
+    params: { column: marca }
+  - rule: segment_numeric_divergence
+    params: { column: descripcion }
+  - rule: protected_tokens
+    params: { column: descripcion, tokens: ["2", "4", "6", "8", "12", "24"] }
+
+scoring:
+  mode: additive
+  signals:
+    # La canonicalización es la que hace el trabajo pesado: REF-1001 y REF 1001
+    # son el mismo código escrito distinto, y la distancia de edición no basta
+    # para afirmarlo con confianza.
+    - { name: same_canonical_code, comparator: shared_token, column: referencia, feature: canonical_codes, points: 45 }
+    - { name: reference_similarity, comparator: levenshtein, column: referencia, threshold: 0.90, points: 30 }
+    - { name: description_similarity, comparator: tfidf_cosine, column: descripcion, threshold: 0.55, points: 35 }
+    - { name: same_brand, comparator: exact, column: marca, points: 15 }
+  bonuses:
+    - { when_signals: 2, points: 5 }
+  cap: 100
+
+thresholds:
+  safe_duplicate: 90
+  review: 70
+  minimum_report: 55
+
+grouping:
+  max_members: 4
+  regroup_threshold: 88
+  hard_cap: 6
+  canonical_by: oldest_date
+
+# Solo se usa al cruzar dos archivos (`cotejo link`) o al buscar dentro de este
+# catálogo (`cotejo search`). El mínimo es más bajo que `minimum_report` a
+# propósito: al buscar, ver tres candidatos regulares y descartarlos de un
+# vistazo cuesta menos que dar de alta algo que ya existía.
+search:
+  top_n: 5
+  minimum_score: 50
+  include_not_found: true

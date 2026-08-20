@@ -1,0 +1,35 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.cotejo
+.DS_Store
+.idea/
+.vscode/
+
+# salidas de 'cotejo run'. Los catálogos de examples/ y sus *_verdad.csv sí
+# se versionan: son parte de la documentación y hacen reproducibles las cifras.
+*_pares.csv
+*_grupos.csv
+*_resumen.txt
+*_decisiones.csv
+
+# proyectos: llevan los datos revisados y las decisiones de quien los usó
+*.cotejo
+
+# construcción del ejecutable
+packaging/build/
+packaging/dist/
+*.spec.bak
+
+# datos sueltos de pruebas en la raíz; los ejemplos que sí se versionan viven
+# en examples/ y están puestos a mano arriba
+/*.csv
+/_to_delete/

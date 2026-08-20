@@ -1,0 +1,121 @@
+﻿id,referencia,descripcion,marca,presentacion,existencia,alta,tienda
+1,REF-8091-99,Aceite Capullo Canola,Capullo,1 l,264,2018-02-04,Norte
+2,REF-4756-32,Jugo del Valle Manzana,Del Valle,355 ml,257,2018-04-15,Poniente
+3,REF-2120-55,Jugo del Valle Durazno,Del Valle,600 ml,220,2020-02-12,Centro
+4,REF-2120-55,jugo del valle durazno,Del Valle,600 ml,53,2021-01-01,Poniente
+5,REF-5098-11,Frijol La Costeña Bayo,La Costeña,580 g,36,2023-10-20,Oriente
+6,REF-1414-61,Galletas Marías Clásicas,Gamesa,500 g,237,2019-07-26,Oriente
+7,REF-1352-92,Café Nescafé Clásico,Nescafé,200 g,142,2023-04-28,Sur
+8,REF-4686-19,Aceite Capullo Girasol,Capullo,500 ml,233,2025-04-12,Norte
+9,REF-7761-35,Jugo del Valle Naranja,Del Valle,600 ml,299,2021-10-02,Poniente
+10,REF-3052-90,Atún Dolores Con chipotle,Dolores,295 g,233,2018-12-04,Oriente
+11,REF-3052-90,Atún Dolores Con chipotle,Dolores,140 g,49,2018-12-04,Oriente
+12,REF-4111-26,Café Nescafé Descafeinado,Nescafé,200 g,24,2023-02-16,Oriente
+13,REF-3341-26,Galletas Marías Clásicas,Gamesa,500 g,8,2024-11-18,Norte
+14,REF-1632-61,Café Nescafé Clásico,Nescafé,50 g,91,2018-12-24,Norte
+15,REF-4135-54,Café Nescafé Descafeinado,Nescafé,50 g,118,2021-06-17,Norte
+16,REF-2726-83,Leche Lala Light,Lala,250 ml,58,2018-05-18,Norte
+17,REF-8368-10,Arroz Verde Valle Grano largo,Verde Valle,900 g,90,2018-10-06,Norte
+18,REF-2269-79,Arroz Verde Valle Grano largo,Verde Valle,900 g,76,2022-03-21,Poniente
+19,REF-5562-96,Aceite Capullo Canola,Capullo,500 ml,179,2019-06-04,Sur
+20,REF-3219-71,Frijol La Costeña Negro,La Costeña,580 g,37,2023-06-20,Poniente
+21,REF-3929-77,Atún Dolores Con chipotle,Dolores,295 g,211,2020-12-28,Sur
+22,REF-3929-77,Atún Dolores Con chipotle,Dolores,140 g,41,2020-12-28,Sur
+23,REF-3575-26,Jugo del Valle Uva,Del Valle,1 l,287,2018-04-25,Norte
+24,REF 3575 26,JUGO DEL VALLE UVA,Del Valle,1 l,233,2019-06-17,Oriente
+25,REF-6014-27,Arroz Verde Valle Súper extra,Verde Valle,900 g,85,2023-05-18,Poniente
+26,REF-4074-74,Frijol La Costeña Bayo,La Costeña,580 g,173,2018-01-09,Norte
+27,REF-3368-79,Jugo del Valle Naranja,Del Valle,600 ml,209,2025-12-11,Sur
+28,REF-1201-84,Jugo del Valle Uva,Del Valle,600 ml,184,2019-02-11,Norte
+29,REF-1201-84,Jugo del Valle Uva,Del Valle,355 ml,197,2019-02-11,Norte
+30,REF-9808-76,Frijol La Costeña Bayo,La Costeña,440 g,140,2023-11-17,Poniente
+31,REF-6593-27,Atún Dolores En aceite,Dolores,295 g,180,2020-09-21,Sur
+32,REF-9587-41,Arroz Verde Valle Grano largo,Verde Valle,900 g,215,2024-02-25,Norte
+33,REF-9573-74,Jugo del Valle Uva,Del Valle,600 ml,62,2021-07-04,Oriente
+34,REF-7919-28,Café Nescafé Descafeinado,Nescafé,200 g,177,2023-02-02,Centro
+35,REF-8515-61,Atún Dolores En agua,Dolores,295 g,48,2020-05-28,Oriente
+36,REF-5848-35,Arroz Verde Valle Súper extra,Verde Valle,1 kg,91,2025-11-09,Poniente
+37,REF 5848 35,ARROZ VERDE VALLE SÚPER EXTRA,Verde Valle,1kg,13,2025-11-13,Centro
+38,REF-3909-70,Galletas Marías Clásicas,Gamesa,220 g,230,2024-05-15,Norte
+39,REF-5550-61,Leche Lala Deslactosada,Lala,1 l,61,2021-07-23,Poniente
+40,REF-9994-62,Galletas Marías Integrales,Gamesa,500 g,147,2020-12-07,Centro
+41,REF-4226-46,Café Nescafé Descafeinado,Nescafé,50 g,122,2019-12-17,Norte
+42,REF-3596-73,Frijol La Costeña Bayo,La Costeña,440 g,256,2025-09-04,Oriente
+43,REF 3596 73,Frijol La Costeña Bayo,La Costeña,440g,97,2025-03-28,Oriente
+44,REF-9692-47,Leche Lala Light,Lala,1 l,252,2019-09-22,Oriente
+45,REF-8894-36,Frijol La Costeña Negro,La Costeña,580 g,271,2023-01-02,Sur
+46,REF-9388-89,Arroz Verde Valle Súper extra,Verde Valle,1 kg,209,2024-04-02,Oriente
+47,REF-8547-13,Aceite Capullo Canola,Capullo,500 ml,144,2023-12-21,Centro
+48,REF854713,ACEITE CAPULLO CANOLA,Capullo,500 ML,203,2024-03-25,Centro
+49,REF-8662-48,Atún Dolores Con chipotle,Dolores,295 g,273,2022-06-19,Centro
+50,REF-2653-81,Galletas Marías Integrales,Gamesa,170 g,58,2019-10-26,Sur
+51,REF-1591-75,Aceite Capullo Girasol,Capullo,500 ml,250,2024-07-13,Centro
+52,REF-9344-54,Frijol La Costeña Negro,La Costeña,580 g,44,2018-03-17,Norte
+53,REF-2869-86,Frijol La Costeña Refrito,La Costeña,580 g,140,2020-10-11,Oriente
+54,REF-8776-36,Jugo del Valle Naranja,Del Valle,1 l,103,2019-03-09,Oriente
+55,REF-4984-88,Arroz Verde Valle Grano largo,Verde Valle,900 g,130,2024-09-09,Norte
+56,REF-1691-43,Arroz Verde Valle Grano largo,Verde Valle,1 kg,287,2024-03-06,Poniente
+57,REF-7717-67,Aceite Capullo Canola,Capullo,500 ml,242,2018-03-17,Oriente
+58,REF-8700-58,Leche Lala Deslactosada,Lala,250 ml,97,2023-04-02,Oriente
+59,REF-8764-64,Leche Lala Deslactosada,Lala,250 ml,208,2021-07-28,Centro
+60,REF-4860-11,Jugo del Valle Naranja,Del Valle,1 l,214,2025-12-07,Norte
+61,REF-9950-93,Jugo del Valle Durazno,Del Valle,600 ml,197,2025-11-05,Sur
+62,REF-5962-67,Aceite Capullo Girasol,Capullo,500 ml,299,2022-02-20,Oriente
+63,REF-3100-24,Atún Dolores Con chipotle,Dolores,140 g,141,2025-04-28,Poniente
+64,REF-2218-19,Atún Dolores Con chipotle,Dolores,295 g,125,2021-10-08,Sur
+65,REF-6154-69,Jugo del Valle Durazno,Del Valle,600 ml,50,2020-10-04,Sur
+66,REF-7830-24,Galletas Marías Integrales,Gamesa,220 g,125,2022-04-19,Sur
+67,REF-8581-27,Galletas Marías Clásicas,Gamesa,170 g,165,2020-03-25,Centro
+68,REF-8581-27,GALLETAS MARÍAS CLÁSICAS,Gamesa,170g,223,2021-07-22,Poniente
+69,REF-9336-99,Leche Lala Entera,Lala,1 l,18,2023-08-28,Sur
+70,REF-6847-95,Aceite Capullo Canola,Capullo,500 ml,221,2022-05-02,Oriente
+71,REF-1549-68,Frijol La Costeña Negro,La Costeña,580 g,99,2025-02-15,Sur
+72,REF-9650-24,Leche Lala Deslactosada,Lala,1 l,210,2020-04-01,Centro
+73,REF-4739-30,Atún Dolores Con chipotle,Dolores,140 g,237,2022-01-02,Centro
+74,REF-4121-86,Atún Dolores Con chipotle,Dolores,140 g,185,2021-03-26,Norte
+75,REF-4121-86,Atún Dolores Con chipotle,Dolores,295 g,81,2021-03-26,Norte
+76,REF-8854-34,Jugo del Valle Naranja,Del Valle,1 l,261,2019-02-19,Sur
+77,REF-5572-55,Frijol La Costeña Bayo,La Costeña,580 g,126,2019-06-05,Oriente
+78,REF-4930-11,Galletas Marías Clásicas,Gamesa,170 g,47,2023-01-27,Centro
+79,REF-7951-48,Leche Lala Deslactosada,Lala,250 ml,284,2020-08-17,Poniente
+80,REF-4863-69,Atún Dolores En agua,Dolores,140 g,194,2018-11-19,Oriente
+81,REF-9233-73,Jugo del Valle Naranja,Del Valle,355 ml,182,2022-06-16,Oriente
+82,REF-7468-66,Arroz Verde Valle Súper extra,Verde Valle,900 g,241,2019-06-14,Norte
+83,REF-3554-35,Café Nescafé Clásico,Nescafé,50 g,53,2023-04-05,Poniente
+84,REF-2464-75,Arroz Verde Valle Grano largo,Verde Valle,1 kg,211,2018-06-14,Sur
+85,REF-6597-40,Aceite Capullo Girasol,Capullo,500 ml,39,2023-10-20,Poniente
+86,REF-7971-85,Jugo del Valle Uva,Del Valle,355 ml,257,2025-03-25,Sur
+87,REF-4465-94,Galletas Marías Clásicas,Gamesa,500 g,176,2025-01-27,Poniente
+88,REF-6143-56,Atún Dolores En aceite,Dolores,295 g,156,2023-11-11,Poniente
+89,REF-4870-80,Café Nescafé Descafeinado,Nescafé,200 g,265,2025-02-20,Poniente
+90,REF-9322-11,Café Nescafé Descafeinado,Nescafé,50 g,19,2023-03-25,Norte
+91,REF-8368-80,Leche Lala Deslactosada,Lala,250 ml,45,2019-12-28,Centro
+92,REF-7169-81,Aceite Capullo Girasol,Capullo,500 ml,67,2024-02-25,Sur
+93,REF-4676-13,Café Nescafé Clásico,Nescafé,50 g,198,2021-10-04,Sur
+94,REF-6759-99,Jugo del Valle Manzana,Del Valle,600 ml,20,2024-07-26,Sur
+95,REF-2697-52,Café Nescafé Clásico,Nescafé,50 g,67,2019-10-20,Sur
+96,REF-2331-22,Frijol La Costeña Negro,La Costeña,440 g,88,2021-12-26,Centro
+97,REF-5292-96,Leche Lala Entera,Lala,250 ml,214,2019-06-27,Poniente
+98,REF-6887-11,Café Nescafé Descafeinado,Nescafé,200 g,228,2021-02-21,Centro
+99,REF-3387-34,Galletas Marías Integrales,Gamesa,500 g,54,2022-05-15,Centro
+100,REF-6357-70,Arroz Verde Valle Súper extra,Verde Valle,900 g,167,2021-05-11,Sur
+101,REF-6357-70,Arroz Verde Valle Super extra,Verde Valle,900 G,105,2022-01-15,Sur
+102,REF-3315-46,Aceite Capullo Girasol,Capullo,1 l,150,2021-08-09,Poniente
+103,REF-4914-62,Jugo del Valle Durazno,Del Valle,600 ml,60,2018-09-26,Oriente
+104,REF-7333-91,Galletas Marías Integrales,Gamesa,500 g,16,2020-08-20,Oriente
+105,REF-7333-91,Galletas Marías Integrales,Gamesa,170 g,187,2020-08-20,Oriente
+106,REF-5596-19,Café Nescafé Clásico,Nescafé,200 g,162,2022-07-17,Centro
+107,REF-6847-59,Café Nescafé Descafeinado,Nescafé,50 g,158,2022-08-26,Sur
+108,REF-3249-74,Frijol La Costeña Bayo,La Costeña,440 g,295,2018-02-02,Norte
+109,REF-1472-84,Jugo del Valle Naranja,Del Valle,355 ml,106,2022-03-03,Centro
+110,REF 1472 84,JUGO DEL VALLE NARANJA,Del Valle,355 ML,21,2023-07-12,Poniente
+111,REF-2215-55,Frijol La Costeña Bayo,La Costeña,580 g,114,2024-06-08,Sur
+112,REF-8736-70,Galletas Marías Integrales,Gamesa,500 g,183,2021-06-04,Poniente
+113,REF-3704-76,Galletas Marías Clásicas,Gamesa,500 g,144,2023-10-08,Oriente
+114,REF-3704-76,Galletas Marías Clásicas,Gamesa,170 g,38,2023-10-08,Oriente
+115,REF-8489-98,Galletas Marías Integrales,Gamesa,170 g,254,2023-05-01,Poniente
+116,REF-4995-43,Leche Lala Light,Lala,250 ml,135,2020-05-06,Sur
+117,REF-1093-24,Arroz Verde Valle Súper extra,Verde Valle,1 kg,70,2024-09-22,Sur
+118,REF-8925-27,Café Nescafé Descafeinado,Nescafé,200 g,74,2019-11-12,Sur
+119,REF-8324-52,Atún Dolores En agua,Dolores,295 g,281,2024-12-16,Norte
+120,REF-1576-38,Atún Dolores Con chipotle,Dolores,140 g,92,2019-12-11,Sur

@@ -1,0 +1,163 @@
+# =============================================================================
+# Perfil: catálogo industrial
+#
+# Reproduce el comportamiento del sistema que dio origen a Cotejo: un catálogo
+# de refacciones y materiales de planta, donde el código de fabricante es la
+# evidencia principal y la descripción sirve para confirmar o desmentir.
+#
+# Los nombres de columna son genéricos a propósito. Ajústalos a los de tu
+# archivo: es lo único que hay que tocar para usarlo con otro catálogo.
+# =============================================================================
+meta:
+  name: industrial_catalog
+  description: >
+    Catálogo de refacciones y materiales industriales. El código de fabricante
+    identifica; la descripción confirma; las dimensiones y los números de pieza
+    discriminan.
+  author: Cotejo
+  version: "1.0"
+
+mode: deduplicate
+
+fields:
+  - column: id
+    role: key
+
+  - column: codigo_fabricante
+    role: code
+    description: Código del fabricante o proveedor. La evidencia más fuerte.
+    normalize:
+      - trim
+      - strip_invisible
+      - unify_dashes
+      - unify_quotes
+      - uppercase
+      - strip_accents
+      - decimal_comma_to_dot
+      - { rule: separators_to_space, params: { chars: "_" } }
+      - { rule: replace_chars, params: { mapping: { "#": "-", " / ": ";" } } }
+      - collapse_spaces
+    extract:
+      - segments
+      - strong_ids
+      - canonical_codes
+      - numeric_tokens
+
+  - column: descripcion
+    role: text
+    description: Texto breve del material. Confirma o desmiente el código.
+    normalize:
+      - trim
+      - strip_invisible
+      - unify_dashes
+      - unify_quotes
+      - uppercase
+      - strip_accents
+      - rule: expand_abbreviations
+        params:
+          mapping:
+            "P/": "PARA "
+            "TORN": "TORNILLO"
+            "CAB": "CABEZA"
+            "HEXAG": "HEXAGONAL"
+            "ROD": "RODAMIENTO"
+            "NEUM": "NEUMATICA"
+            "HIDR": "HIDRAULICA"
+      - contextual_dot
+      - merge_alphanumeric_segments
+      - strip_degree_sign
+      - collapse_spaces
+    extract:
+      - { extractor: tokens, params: { min_length: 3 } }
+      - { extractor: numeric_tokens, params: { min_length: 1 } }
+      - head_word
+
+  - column: dimensiones
+    role: measure
+    extract: [dimensions, measures]
+
+  - column: numero_pieza
+    role: attribute
+    description: Número de pieza o posición dentro del conjunto.
+
+  - column: centro
+    role: partition
+    scope: ignore
+    description: >
+      Se compara todo contra todo sin importar el centro. Un mismo material dado
+      de alta en dos plantas es justamente el duplicado que más interesa
+      encontrar, así que la partición aquí solo informa, no restringe.
+
+  - column: existencia
+    role: quantity
+
+  - column: creado
+    role: date
+
+  - column: material
+    role: display
+
+blocking:
+  - { blocker: prefix, column: codigo_fabricante, params: { n: 4 } }
+  - { blocker: suffix, column: codigo_fabricante, params: { n: 4 } }
+  - { blocker: feature, column: codigo_fabricante, feature: strong_ids }
+  - { blocker: feature, column: codigo_fabricante, feature: canonical_codes }
+max_block_size: 500
+
+vetoes:
+  - rule: blocked_words
+    params:
+      words: [SEGUN, DIBUJO, DRAWING, DESCRIPCION, PENDIENTE]
+  - rule: attribute_differs
+    params: { column: numero_pieza }
+  - rule: exclusive_numeric_token
+    params: { column: codigo_fabricante, min_length: 3 }
+  - rule: measure_differs
+    params: { column: dimensiones }
+  - rule: sequential_suffix
+    params: { column: codigo_fabricante }
+  - rule: segment_numeric_divergence
+    params: { column: codigo_fabricante }
+
+rescues:
+  # Un veto que se activa no siempre tiene razón. Cuando hay evidencia
+  # suficientemente fuerte por otro lado, estos rescates lo neutralizan.
+  - when_signals: [same_canonical_code]
+    neutralizes: [exclusive_numeric_token]
+    reason: >
+      Los códigos canónicos coinciden: la divergencia numérica viene de que cada
+      registro capturó el mismo código con separadores distintos, no de que sean
+      materiales diferentes.
+  - when_signals: [shared_strong_id, identical_dimensions]
+    neutralizes: [exclusive_numeric_token]
+    reason: >
+      Compartir un identificador fuerte y las mismas dimensiones es señal muy
+      confiable de duplicado real.
+
+scoring:
+  mode: additive
+  signals:
+    # El código canónico es la evidencia más fuerte: reconoce el mismo código
+    # escrito con guiones, con espacios o junto, algo que la distancia de
+    # edición no alcanza a afirmar con confianza.
+    - { name: same_canonical_code, comparator: shared_token, column: codigo_fabricante, feature: canonical_codes, points: 65 }
+    - { name: code_similarity,   comparator: levenshtein, column: codigo_fabricante, threshold: 0.85, points: 45 }
+    - { name: shared_strong_id,  comparator: shared_token, column: codigo_fabricante, feature: strong_ids, points: 45 }
+    - { name: same_head_word,    comparator: exact, column: descripcion, feature: head_word, points: 20 }
+    - { name: identical_dimensions, comparator: exact, column: dimensiones, feature: dimensions, points: 10 }
+  bonuses:
+    - { when_signals: 2, points: 8 }
+    - { when_signals: 3, points: 5 }
+  cap: 100
+
+thresholds:
+  safe_duplicate: 85
+  review: 70
+  minimum_report: 60
+
+grouping:
+  max_members: 3
+  regroup_threshold: 90
+  hard_cap: 5
+  canonical_by: oldest_date
+  drop_singletons: true

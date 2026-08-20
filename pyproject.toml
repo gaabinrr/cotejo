@@ -1,0 +1,75 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "cotejo"
+version = "0.7.0"
+description = "Motor genérico de detección de duplicados y búsqueda por similitud, con heurísticas definidas por el usuario"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Gabino Ruiz Ramírez", email = "gabinoruizramirez@gmail.com" }]
+keywords = [
+    "deduplication",
+    "record-linkage",
+    "fuzzy-matching",
+    "data-quality",
+    "entity-resolution",
+    "duplicados",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Environment :: X11 Applications :: Qt",
+    "Environment :: Win32 (MS Windows)",
+    "Intended Audience :: Developers",
+    "Intended Audience :: End Users/Desktop",
+    "Intended Audience :: Information Technology",
+    "Natural Language :: Spanish",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Database",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+    "Topic :: Utilities",
+    "Typing :: Typed",
+]
+dependencies = [
+    "pydantic>=2.0",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+cli = ["rich>=13.0"]
+speed = ["rapidfuzz>=3.0"]
+gui = ["PySide6>=6.5"]
+excel = ["openpyxl>=3.1"]
+dev = ["pytest>=7.0", "pytest-cov", "ruff", "rich>=13.0", "rapidfuzz>=3.0", "openpyxl>=3.1", "PySide6>=6.5"]
+build = ["build", "twine", "pyinstaller>=6.0", "pillow"]
+
+[project.scripts]
+cotejo = "cotejo.cli:main"
+
+[project.gui-scripts]
+cotejo-gui = "cotejo.gui.app:main"
+
+[project.urls]
+Repository = "https://github.com/gabinoruizramirez/cotejo"
+Documentation = "https://github.com/gabinoruizramirez/cotejo#readme"
+Changelog = "https://github.com/gabinoruizramirez/cotejo/blob/main/CHANGELOG.md"
+Issues = "https://github.com/gabinoruizramirez/cotejo/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/cotejo"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
