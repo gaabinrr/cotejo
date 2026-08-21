@@ -20,7 +20,7 @@ jobs:
         python-version: ["3.10", "3.11", "3.12"]
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           # Nada de lo que hace este flujo necesita empujar nada, así que el
           # token no se queda guardado en la configuración de git.
